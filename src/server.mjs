@@ -7,4 +7,4 @@ createServer((req,res)=>{
   if(!existsSync(file)){res.writeHead(404);return res.end('not yet');}
   res.writeHead(200,{'content-type':types[file.slice(file.lastIndexOf('.'))]||'text/plain'});
   res.end(readFileSync(file));
-}).listen(process.env.PORT||4173,()=>console.log('GreenGate dashboard http://localhost:'+(process.env.PORT||4173)));
+}).listen(process.env.PORT||4173,'0.0.0.0',()=>console.log('GreenGate dashboard http://localhost:'+(process.env.PORT||4173)));

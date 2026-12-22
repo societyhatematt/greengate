@@ -1,15 +1,15 @@
 # GreenGate morning report
 
-Generated: 2026-12-22T11:02:24.650Z
+Generated: 2026-12-22T14:04:12.260Z
 Run started: 2026-12-22T11:01:26.597Z
-Cycles completed: 2
-Resumes after interruption: 1
+Cycles completed: 9
+Resumes after interruption: 2
 
 ## Fixed
 - sample/src/pricing.js: removed Math.random jitter (flaky source), var -> let, == -> ===
 
 ## Flaky evidence
-- Sample test runs: 48
+- Sample test runs: 216
 - Failures observed: 7
 
 ## Quality gate

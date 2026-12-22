@@ -1,6 +1,6 @@
 # Night Shift submission draft: GreenGate
 Tagline: Wake up to a green gate.
-Live dashboard: https://societyhatematt.github.io/greengate/
+Live dashboard: https://greengate-production.up.railway.app (fallback: https://societyhatematt.github.io/greengate/)
 Chore: flaky tests + Sonar issues, the two things that make CI untrustworthy.
 Crew: Scout (evidence), Fixer (Tirion, Copilot provider signed in), Gatekeeper (tests + SonarQube Cloud gate), Reporter (morning report). All run on Omega with checkpoint resume.
 Proof: runs/night-shift.log (6h), runs/morning-report.md, pull-the-plug resume in log, SonarQube Cloud gate passed (0 issues): https://sonarcloud.io/summary/new_code?id=societyhatematt_greengate

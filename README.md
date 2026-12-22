@@ -7,7 +7,7 @@
 
 **Wake up to a green gate.**
 
-Live dashboard: https://societyhatematt.github.io/greengate/
+Live dashboard: https://greengate-production.up.railway.app (fallback: https://societyhatematt.github.io/greengate/)
 
 Repo: https://github.com/societyhatematt/greengate
 
@@ -62,7 +62,7 @@ gate verdict. Nothing merges on a guess.
    npm run demo
    ```
 
-4. Open the live dashboard at https://societyhatematt.github.io/greengate/ and read the morning report
+4. Open the live dashboard at https://greengate-production.up.railway.app and read the morning report
    card, or run it locally:
 
    ```bash
