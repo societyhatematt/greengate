@@ -17,7 +17,7 @@ Nothing merges on a guess.
 - Run log: https://github.com/societyhatematt/greengate/blob/main/runs/night-shift.log
 - Morning report: https://github.com/societyhatematt/greengate/blob/main/runs/morning-report.md
 - Tirion session log: https://github.com/societyhatematt/greengate/blob/main/docs/tirion-session.log
-- Demo video (3 minutes or less): _to be recorded, script below_
+- Demo video (3 minutes or less): https://x.com/mattdreams/status/2135499195771453719
 
 ## The crew (Omega)
 

@@ -7,18 +7,27 @@
 
 **Wake up to a green gate.**
 
-Live dashboard: https://greengate-production.up.railway.app (fallback: https://societyhatematt.github.io/greengate/)
+Live: https://greengate-production.up.railway.app
+
+Demo video: https://x.com/mattdreams/status/2135499195771453719
 
 Repo: https://github.com/societyhatematt/greengate
 
-Hackathon: WeMakeDevs Night Shift, build AI agents that work while you
-sleep. Submissions close 23 December 2026, 7:29pm WAT.
+SonarQube Cloud: https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&branch=main
 
 Run log: [runs/night-shift.log](runs/night-shift.log)
 
 Morning report: [runs/morning-report.md](runs/morning-report.md)
 
 Submission pack: [docs/submission.md](docs/submission.md)
+
+Fallback dashboard: https://societyhatematt.github.io/greengate/
+
+Hackathon: WeMakeDevs Night Shift, build AI agents that work while you
+sleep. Submissions close 23 December 2026, 7:29pm WAT.
+
+**Final run complete: 185 cycles, 4,440 test runs, 6 hours, quality
+gate PASS.**
 
 ## Look
 
@@ -174,26 +183,49 @@ makes the sample test pass or fail by luck. The committed
 
 ## Architecture
 
-```text
-Scout (Omega agent)
-  reruns sample tests x12, records flaky failures
-        |
-Gatekeeper (Omega agent)
-  counts Sonar-style issues before the fix
-        |
-Fixer (Omega agent)
-  tirion --prompt with the proven fault
-  labelled deterministic patch fallback
-        |
-Gatekeeper (Omega agent)
-  reruns tests, recounts issues, PASS or HOLD
-        |
-Reporter (Omega agent)
-  writes runs/morning-report.md, saves checkpoint
-        |
-runs/state.json  ->  kill and restart resumes, no redo
-public/index.html -> cream and sage dashboard over runs/
+```mermaid
+flowchart TB
+    Target["Sample target<br/>sample/src/pricing.js"] --> Scout["Scout, Omega agent<br/>reruns tests 12 times"]
+    Scout -->|flake evidence<br/>at least 3 failures in 12| GateBefore["Gatekeeper, Omega agent<br/>counts quality issues"]
+    GateBefore -->|proven fault| Fixer["Fixer, Omega agent<br/>routes fix through Tirion"]
+    Fixer -->|patch verifies| GateAfter["Gatekeeper<br/>reruns tests, recounts issues"]
+    Fixer -->|Tirion unavailable or patch fails| Fallback["Labelled deterministic patch<br/>exact safe rules only"]
+    Fallback --> GateAfter
+    GateAfter -->|PASS: 12 of 12, issues 0| Reporter["Reporter, Omega agent<br/>writes morning report"]
+    GateAfter -->|HOLD: anything else| Human["Held for a human<br/>nothing merges on a guess"]
+    Reporter --> State["runs/state.json<br/>checkpoint after every cycle"]
+    State -->|kill and restart| Resume["Resume from checkpoint<br/>finished work is skipped"]
+    Resume --> Scout
+    Reporter --> Dashboard["Live dashboard<br/>report, log, cycles, gate"]
+    Repo["GreenGate repo"] --> Sonar["SonarQube Cloud<br/>quality gate on main"]
+    Sonar --> Dashboard
 ```
+
+| Piece | What it does | Where |
+| --- | --- | --- |
+| Omega crew | Registers Scout, Fixer, Gatekeeper and Reporter with `createOmega`; records a trace per agent turn | `src/crew.mjs` |
+| Decision core | Unit-tested proven-flake threshold, PASS/HOLD verdict, Tirion outcome and cumulative 6 hour budget logic | `src/core.mjs` |
+| Evidence checks | Reruns the sample suite, records flaky failures and counts Sonar-style issues before and after | `src/checks.mjs`, `sample/` |
+| Tirion fix path | Fixer calls Tirion headlessly with the proven fault; its patch is kept only when verification passes | `src/crew.mjs`, `docs/tirion-session.log` |
+| Deterministic fallback | Applies the labelled safe patch only when Tirion is unavailable or its patch fails verification | `src/crew.mjs`, `src/core.mjs` |
+| Checkpoint state | Saves cycles, completed steps, elapsed budget and verdict after every cycle; restart resumes without redoing finished work | `runs/state.json` |
+| Run evidence | Timestamped agent turns, pull-the-plug resumes, test evidence and final verdict | `runs/night-shift.log` |
+| Morning report | Fixed, skipped, flaky evidence and quality gate before and after, written for the human handover | `runs/morning-report.md` |
+| Fresh judge demo | Reseeds the faulty sample into an isolated checkpoint and replays the full loop without touching the real run | `scripts/demo-fresh.mjs` |
+| Dashboard | Cream, forest and gold landing with interactive console, live report, run log and completed-shift state | `public/index.html`, `src/server.mjs` |
+| SonarQube gate | Runs unit tests and coverage, then scans the repo so the public quality gate stays live, never static text | `.github/workflows/sonar.yml`, `sonar-project.properties` |
+| Night Shift runner | Runs the crew continuously to the cumulative 6 hour budget and commits the final log and report | `.github/workflows/night-shift.yml` |
+| Submission pack | Links, proof, honest limits, demo script and tool feedback in one judge-ready page | `docs/submission.md` |
+
+Two details worth knowing. The Omega provider is Echo, so
+Scout, Gatekeeper and Reporter run deterministic tools with no LLM
+reasoning claimed; the model-backed step is Fixer calling Tirion.
+The 6 hour budget is cumulative active time stored in
+`runs/state.json`. Killing the process does not reset the clock or
+repeat a completed fix: the next start reads the checkpoint, spends
+only the remaining budget, and logs the resume. That is how the
+final run reached 185 cycles, 4,440 test runs and a PASS verdict
+across 11 resumes.
 
 ## Project layout
 
@@ -215,6 +247,7 @@ scripts/demo-fresh.mjs  Reseeds faulty sample for a reproducible judge demo
 docs/screenshots/       README screenshots
 sonar-project.properties SonarQube Cloud project config
 .github/workflows/sonar.yml SonarQube Cloud analysis on push
+.github/workflows/night-shift.yml Continuous crew run to 6 hour budget
 ```
 
 ## SonarQube Cloud
