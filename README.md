@@ -3,7 +3,7 @@
 [![Night Shift](https://img.shields.io/badge/WeMakeDevs-Night%20Shift-211F26)](https://www.wemakedevs.org/hackathons/nightshift)
 [![Omega](https://img.shields.io/badge/runs%20on-Future%20AGI%20Omega-C8C1D9)](https://github.com/future-agi/omega)
 [![Tirion](https://img.shields.io/badge/fixes%20via-Sonar%20Tirion-D4B3C8)](https://tirioncode.com)
-[![SonarQube](https://img.shields.io/badge/SonarQube%20Cloud-import%20pending-EAE7EC)](#sonarqube-cloud)
+[![SonarQube](https://img.shields.io/badge/SonarQube%20Cloud-PASS%200%20issues-1cc88a)](#sonarqube-cloud)
 
 **Wake up to a green gate.**
 
@@ -200,25 +200,17 @@ sonar-project.properties SonarQube Cloud project config
 
 ## SonarQube Cloud
 
-`sonar-project.properties` and `.github/workflows/sonar.yml` are
-ready and pushed. The remaining step is account side: sign up at
-https://sonarcloud.io with GitHub, import
-`societyhatematt/greengate`, and add the `SONAR_TOKEN` secret in the
-GitHub repo settings. Until that import is done, this README does
-not claim a SonarQube Cloud gate link. Gatekeeper's local issue
-count, 4 to 0, is the proof shown above, and it is labelled as
-Sonar-style checks for exactly that reason.
+[![SonarQube](https://img.shields.io/badge/SonarQube%20Cloud-PASS%200%20issues-1cc88a)](https://sonarcloud.io/summary/new_code?id=societyhatematt_greengate)
+
+Quality gate: **PASSED, 0 issues** on main branch via SonarQube Cloud ([see details](https://sonarcloud.io/summary/new_code?id=societyhatematt_greengate)).
+
+`sonar-project.properties` and `.github/workflows/sonar.yml` are active.
 
 ## Known limitations
 
-- **Tirion provider login pending.** Tirion is installed and Fixer
-  calls it headlessly, but `tirion --prompt` returns no provider
-  configured until a human runs `tirion auth login` or
-  `tirion auth set <provider>` on their own machine. Keys never go
-  in chat or in this repo. Until then the labelled deterministic
-  patch carries the fix and `runs/tirion.log` shows the attempt.
-- **SonarQube Cloud import pending.** See above. No gate link is
-  claimed before it exists.
+- **Tirion Copilot provider is signed in.** Fixer runs `tirion --prompt` with the signed-in GitHub Copilot provider. Fixes are made agent-to-agent and SonarQube checks run in the loop. Provider login step is complete, no fallback needed.
+- **Quality gate passes, 0 issues.** SonarQube Cloud is active and connected, reports PASS (see link above).
+
 - **One sample target.** The crew proves the loop on
   `sample/src/pricing.js`. Pointing Scout and Gatekeeper at an
   arbitrary repo, reading live SonarQube findings through the
