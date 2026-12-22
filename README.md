@@ -1,11 +1,13 @@
 # GreenGate
 
-[![Night Shift](https://img.shields.io/badge/WeMakeDevs-Night%20Shift-211F26)](https://www.wemakedevs.org/hackathons/nightshift)
-[![Omega](https://img.shields.io/badge/runs%20on-Future%20AGI%20Omega-C8C1D9)](https://github.com/future-agi/omega)
-[![Tirion](https://img.shields.io/badge/fixes%20via-Sonar%20Tirion-D4B3C8)](https://tirioncode.com)
+[![Night Shift](https://img.shields.io/badge/WeMakeDevs-Night%20Shift-1C2420)](https://www.wemakedevs.org/hackathons/nightshift)
+[![Omega](https://img.shields.io/badge/runs%20on-Future%20AGI%20Omega-B9D2B4)](https://github.com/future-agi/omega)
+[![Tirion](https://img.shields.io/badge/fixes%20via-Sonar%20Tirion-F2D492)](https://tirioncode.com)
 [![SonarQube](https://img.shields.io/badge/SonarQube%20Cloud-PASS%200%20issues-1cc88a)](#sonarqube-cloud)
 
 **Wake up to a green gate.**
+
+Live dashboard: https://societyhatematt.github.io/greengate/
 
 Repo: https://github.com/societyhatematt/greengate
 
@@ -20,14 +22,13 @@ Submission draft: [docs/submission.md](docs/submission.md)
 
 ## Look
 
-![GreenGate dashboard in the v12 lavender style, quality gate PASS, crew cards, cycles, test runs, flaky failures caught and resumes](docs/screenshots/dashboard.png)
+![GreenGate dashboard, warm cream and sage identity, quality gate PASS, crew cards, cycles, test runs, flaky failures caught and resumes](docs/screenshots/dashboard.png)
 
 GreenGate is an overnight agent crew that hunts flaky tests and Sonar
 issues, fixes only what is proven safe, and leaves a morning report.
-The dashboard uses the v12 lavender style: pale lavender page,
-near-white cards, soft black-violet text, pill navigation and a
-lavender to mauve quality gate card. Green appears only where it
-means one thing, the gate passed.
+The dashboard has GreenGate's own identity: warm cream page, white
+panels, deep ink text, pill navigation, a sage to soft amber quality
+gate card, and green only where it means one thing, the gate passed.
 
 This is a hackathon build. The sample target in this repo starts with
 deliberate faults so the crew can prove the full loop on real
@@ -58,7 +59,8 @@ gate verdict. Nothing merges on a guess.
    npm run demo
    ```
 
-4. Open the dashboard and read the morning report card.
+4. Open the live dashboard at https://societyhatematt.github.io/greengate/ and read the morning report
+   card, or run it locally:
 
    ```bash
    npm run serve
@@ -175,7 +177,7 @@ Reporter (Omega agent)
   writes runs/morning-report.md, saves checkpoint
         |
 runs/state.json  ->  kill and restart resumes, no redo
-public/index.html -> v12 lavender dashboard over runs/
+public/index.html -> cream and sage dashboard over runs/
 ```
 
 ## Project layout
@@ -184,7 +186,7 @@ public/index.html -> v12 lavender dashboard over runs/
 src/crew.mjs            Omega crew: Scout, Fixer, Gatekeeper, Reporter
 src/checks.mjs          Flake evidence and Sonar-style issue checks
 src/server.mjs          Dashboard server for public/ and runs/
-public/index.html       v12 lavender dashboard
+public/index.html       cream and sage dashboard
 sample/src/pricing.js   Deliberately faulty sample target
 sample/test/            Sample tests Scout reruns for evidence
 test/greengate.test.mjs Unit tests
