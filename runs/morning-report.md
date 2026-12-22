@@ -1,16 +1,16 @@
 # GreenGate morning report
 
-Generated: 2026-12-22T16:24:11.708Z
+Generated: 2026-12-22T21:12:43.632Z
 Run started: 2026-12-22T11:01:26.597Z
-Cycles completed: 43
-Resumes after interruption: 10
-Active shift time checkpointed: 73 minutes of 360 minute budget
+Cycles completed: 185
+Resumes after interruption: 11
+Active shift time checkpointed: 360 minutes of 360 minute budget
 
 ## Fixed
 - sample/src/pricing.js: removed Math.random jitter (flaky source), var -> let, == -> ===
 
 ## Flaky evidence
-- Sample test runs: 1032
+- Sample test runs: 4440
 - Failures observed: 7
 - Proven-flake threshold: 3 failures in 12 reruns
 
