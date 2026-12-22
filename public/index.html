@@ -5,258 +5,300 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GreenGate, wake up to a green gate</title>
 <meta name="description" content="An overnight Omega agent crew that hunts flaky tests and Sonar issues, fixes only what is proven safe through Tirion, and leaves a morning report.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C2420'/%3E%3Cpath d='M18 50V30a14 14 0 0 1 28 0v20' stroke='%23B9D2B4' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 50h36' stroke='%23F2D492' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FAF6EC; --panel:#FFFFFF; --panel-soft:#F7F3E6; --line:#E4DFCE; --line-soft:#EDE7D6;
   --ink:#1C2420; --muted:#5C665E; --faint:#8A9287;
-  --sage:#B9D2B4; --sage-soft:#DDE8D5; --sage-deep:#2E7D4F;
+  --sage:#B9D2B4; --sage-soft:#DDE8D5; --sage-deep:#2E7D4F; --forest:#1E4633;
   --amber:#F2D492; --amber-deep:#D9A441; --amber-ink:#7A5B16;
   --shadow:0 24px 70px rgba(92,102,84,.16); --shadow-sm:0 10px 30px rgba(92,102,84,.10);
-  --radius:24px;
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
 ::selection{background:var(--sage);color:var(--ink)}
 
-/* ---------- header: logo left, centered dark pill nav, CTA right ---------- */
-.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,44px)}
+/* ---------- header ---------- */
+.nav{position:absolute;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,44px)}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none}
 .logo-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--sage),var(--amber));display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(28,36,32,.12)}
-.logo-mark svg{display:block}
-.logo .gate-word{color:var(--sage-deep)}
-.logo .dot{color:var(--amber-deep)}
+.logo .gate-word{color:var(--sage-deep)} .logo .dot{color:var(--amber-deep)}
 .pillnav{position:absolute;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:6px;display:flex;gap:2px;box-shadow:var(--shadow-sm)}
-.pillnav a{text-decoration:none;font-size:14px;font-weight:550;padding:7px 16px;border-radius:999px;color:rgba(255,255,255,.82);transition:background .2s,color .2s}
+.pillnav a{text-decoration:none;font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px;color:rgba(255,255,255,.82);transition:background .2s,color .2s}
 .pillnav a:hover{background:rgba(255,255,255,.14);color:#fff}
-.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:650;font-size:14px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:var(--shadow-sm);transition:transform .25s var(--ease),box-shadow .25s}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-.nav-cta .arrow{transition:transform .2s}
-.nav-cta:hover .arrow{transform:translateX(2px)}
 
-/* ---------- hero: faint grid, centered headline ---------- */
-.hero{position:relative;padding:168px 24px 56px;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(820px 420px at 50% -60px,rgba(185,210,180,.55),transparent 70%),
-    radial-gradient(560px 300px at 82% 0,rgba(242,212,146,.45),transparent 70%);
-  pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(rgba(28,36,32,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(28,36,32,.055) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(900px 560px at 50% 0,#000 30%,transparent 78%);
-          mask-image:radial-gradient(900px 560px at 50% 0,#000 30%,transparent 78%);
-  pointer-events:none}
-.hero-inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:158px 24px 30px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 420px at 50% -60px,rgba(185,210,180,.55),transparent 70%),radial-gradient(560px 300px at 82% 0,rgba(242,212,146,.45),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(28,36,32,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(28,36,32,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(900px 560px at 50% 0,#000 30%,transparent 78%);mask-image:radial-gradient(900px 560px at 50% 0,#000 30%,transparent 78%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:920px;margin:0 auto}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #E7CF9A;background:#FBF0D3;color:var(--amber-ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
-.chip .pulse{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);animation:pulse 2s infinite}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);flex:none;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,125,79,.45)}70%{box-shadow:0 0 0 8px rgba(46,125,79,0)}100%{box-shadow:0 0 0 0 rgba(46,125,79,0)}}
-h1{font-size:clamp(46px,7.4vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:26px 0 20px}
-h1 .hl{background:linear-gradient(100deg,var(--sage-deep),#6FA05F 55%,var(--amber-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:640px;margin:0 auto}
-.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;text-decoration:none;font-weight:650;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
-.btn-dark{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
-.btn-dark:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-.btn-light{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
-.btn-light:hover{transform:translateY(-1px);border-color:#D8D0B8;box-shadow:var(--shadow-sm)}
-.hero-note{margin-top:18px;font-size:13.5px;color:var(--faint)}
-.hero-note b{color:var(--muted);font-weight:650}
-
-/* word reveal */
-.reveal-word{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:wordIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+h1{font-size:clamp(48px,7.6vw,88px);line-height:1.0;letter-spacing:-.045em;font-weight:800;margin:26px 0 20px}
+h1 .line{display:block}
+h1 .hl{white-space:nowrap;background:linear-gradient(100deg,var(--sage-deep),#6FA05F 55%,var(--amber-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:650px;margin:0 auto}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)} .btn-dark:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-light{background:var(--panel);color:var(--ink);border:1px solid var(--line)} .btn-light:hover{transform:translateY(-2px);border-color:#D8D0B8;box-shadow:var(--shadow-sm)}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--faint)} .hero-note b{color:var(--muted)}
+.reveal-word{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:wordIn .7s var(--ease) forwards}
 @keyframes wordIn{to{opacity:1;transform:none;filter:none}}
-.fade-up{opacity:0;transform:translateY(18px);animation:wordIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+.fade-up{opacity:0;transform:translateY(18px);animation:wordIn .8s var(--ease) forwards}
 
-/* ---------- layout ---------- */
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-section.block{padding:72px 0 8px}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep);text-align:center}
-h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.035em;line-height:1.05;font-weight:800;text-align:center;margin:14px auto 14px;max-width:720px}
-.lede{color:var(--muted);font-size:17px;line-height:1.6;text-align:center;max-width:640px;margin:0 auto}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+/* ---------- layout / reveals ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section.block{padding:76px 0 8px}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep);text-align:center}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.035em;line-height:1.05;font-weight:800;text-align:center;margin:14px auto;max-width:760px}
+.lede{color:var(--muted);font-size:17px;line-height:1.6;text-align:center;max-width:650px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .muted{color:var(--muted)}
-
-/* scroll reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
 
-/* ---------- product dashboard card ---------- */
-.product{position:relative;margin-top:8px}
-.product-card{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
-.product-bar{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft)}
-.dots{display:flex;gap:7px}
-.dots i{width:11px;height:11px;border-radius:50%;display:block}
-.dots i:nth-child(1){background:#E8B4A0}.dots i:nth-child(2){background:var(--amber)}.dots i:nth-child(3){background:var(--sage)}
-.product-url{flex:1;max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sage-deep);letter-spacing:.06em}
-.live-tag i{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);animation:pulse 2s infinite}
-.product-body{padding:clamp(18px,3.4vw,32px)}
-.gate-banner{border-radius:20px;padding:clamp(20px,3vw,30px);background:linear-gradient(125deg,var(--sage) 0%,var(--sage-soft) 46%,var(--amber) 115%);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.gate-label{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,36,32,.62)}
-.gate-verdict{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink);display:flex;align-items:center;gap:14px}
-.gate-verdict .tick{width:.72em;height:.72em;border-radius:50%;background:var(--sage-deep);display:grid;place-items:center;flex:none}
-.gate-sub{margin-top:8px;color:rgba(28,36,32,.72);font-size:15px;font-weight:550}
-.gate-meta{text-align:right;font-size:13.5px;color:rgba(28,36,32,.72);line-height:1.7}
-.gate-meta b{color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
-.stat{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:18px;padding:18px 20px}
-.stat .k{font-size:12.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.stat .v{font-size:34px;font-weight:800;letter-spacing:-.035em;margin-top:4px}
-.stat .d{font-size:13px;color:var(--muted);margin-top:2px}
-.timeline{margin-top:22px;border-top:1px solid var(--line-soft);padding-top:20px}
-.timeline-title{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
-.tl::before{content:"";position:absolute;top:15px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--sage),var(--amber));border-radius:2px}
-.tl-step{position:relative;text-align:center;padding:0 6px}
-.tl-step .node{width:32px;height:32px;margin:0 auto;border-radius:50%;background:#fff;border:2px solid var(--sage);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--sage-deep);position:relative;z-index:1}
-.tl-step:last-child .node{border-color:var(--amber-deep);color:var(--amber-ink)}
-.tl-step h3{margin:12px 0 4px;font-size:15.5px;letter-spacing:-.01em}
-.tl-step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
-.tl-step .when{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--amber-ink);background:#FBF0D3;border:1px solid #E7CF9A;border-radius:999px;padding:3px 10px}
+/* ---------- hero console: gradient frame + scroll tilt ---------- */
+.console-zone{position:relative;padding:26px 0 10px}
+.console-frame{padding:10px;border-radius:24px;background:linear-gradient(135deg,var(--sage) 0%,var(--sage-soft) 42%,var(--amber) 105%);box-shadow:var(--shadow);will-change:transform;transform:perspective(1200px) rotateX(6deg) scale(.97)}
+.console{background:var(--panel);border:1px solid rgba(28,36,32,.08);border-radius:16px;overflow:hidden;text-align:left}
+.console-bar{display:flex;align-items:center;gap:14px;padding:11px 16px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft);flex-wrap:wrap}
+.console-title{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--forest)}
+.console-bar .spacer{flex:1}
+.shift-timer{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.shift-timer b{color:var(--ink);font-weight:700}
+.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--sage-deep);letter-spacing:.08em}
+.console-grid{display:grid;grid-template-columns:238px minmax(0,1fr) 348px;min-height:468px}
+.pane{padding:16px;min-width:0}
+.pane + .pane{border-left:1px solid var(--line-soft)}
+.pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pane-title{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+.pane-count{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px}
 
-/* ---------- problem ---------- */
+/* left: runs */
+.resume-badge{display:flex;gap:8px;align-items:flex-start;background:#FBF0D3;border:1px solid #E7CF9A;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.resume-badge .rb-tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--amber-ink);line-height:1.5}
+.resume-badge p{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+.run-list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto;padding-right:2px}
+.run-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:9px 11px;cursor:pointer;font:inherit;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.run-item:hover{background:var(--panel-soft);transform:translateX(2px)}
+.run-item.active{background:var(--sage-soft);border-color:var(--sage)}
+.run-dot{width:8px;height:8px;border-radius:50%;background:var(--sage-deep);flex:none}
+.run-dot.live{background:var(--amber-deep);animation:pulse 2s infinite}
+.run-meta{min-width:0;flex:1}
+.run-name{font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-sub{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-verdict{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--sage-deep);white-space:nowrap}
+.pane-foot{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);line-height:1.9}
+.pane-foot b{color:var(--ink)}
+
+/* center: findings */
+.finding-list{display:flex;flex-direction:column;gap:8px;max-height:612px;overflow:auto;padding-right:3px;scrollbar-width:thin}
+.finding{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;transition:border-color .2s,box-shadow .25s var(--ease),transform .25s var(--ease)}
+.finding:hover{border-color:var(--sage);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.finding.active{border-color:var(--sage-deep);box-shadow:0 0 0 1px var(--sage-deep),var(--shadow-sm)}
+.finding-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sev{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.07em;border-radius:999px;padding:3px 8px}
+.sev-high{background:#F6DFD2;color:#8A4A22}.sev-med{background:#FBF0D3;color:var(--amber-ink)}.sev-low{background:var(--sage-soft);color:var(--forest)}
+.status{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.07em;border-radius:999px;padding:3px 9px}
+.st-fixed{background:var(--sage-deep);color:#fff}.st-rolled{background:var(--ink);color:var(--amber)}.st-skipped{background:var(--panel-soft);color:var(--muted);border:1px solid var(--line)}
+.finding h3{margin:8px 0 3px;font-size:14.5px;letter-spacing:-.015em;line-height:1.35}
+.finding .loc{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint)}
+.finding p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* right: inspector */
+.insp-tabs{display:flex;gap:4px;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:999px;padding:4px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.insp-tabs::-webkit-scrollbar{display:none}
+.insp-tab{flex:1;white-space:nowrap;border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:700;color:var(--muted);border-radius:999px;padding:7px 5px;cursor:pointer;transition:background .25s,color .25s}
+.insp-tab.active{background:var(--ink);color:#fff}
+.insp-panels{position:relative}
+.insp-panel{display:none}
+.insp-panel.active{display:block;animation:panelIn .45s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.diff{font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.75;background:var(--forest);color:#DDE8D5;border-radius:14px;padding:14px 16px;overflow-x:auto;white-space:pre}
+.diff .del{color:#F0B9A0}.diff .add{color:#A9D6A5}.diff .ctx{color:rgba(221,232,213,.62)}.diff .file{color:var(--amber);font-weight:700}
+.insp-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:12px 2px 0}
+.rerun-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 14px}
+.rerun-cell{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;background:var(--sage-soft);color:var(--forest);border:1px solid var(--sage)}
+.rerun-cell.fail{background:#F6DFD2;color:#8A4A22;border-color:#EBC4AC}
+.bar-row{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:9px}
+.bar{height:8px;border-radius:99px;background:var(--panel-soft);border:1px solid var(--line-soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sage-deep),var(--amber-deep));transition:width 1s var(--ease)}
+.gate-big{display:flex;align-items:baseline;gap:14px;margin:6px 0 4px}
+.gate-big .from{font-size:40px;font-weight:800;letter-spacing:-.04em;color:var(--faint)}
+.gate-big .arr{font-size:24px;color:var(--amber-deep);font-weight:800}
+.gate-big .to{font-size:64px;font-weight:800;letter-spacing:-.045em;color:var(--sage-deep);line-height:1}
+.rating-row{display:flex;gap:8px;margin:14px 0}
+.rating{flex:1;text-align:center;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:12px;padding:10px 4px}
+.rating b{display:block;font-size:20px;color:var(--forest)} .rating span{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.pass-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:var(--sage-deep);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:7px 16px}
+.state-json{font-family:"JetBrains Mono",monospace;font-size:11.8px;line-height:1.7;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;overflow:auto;max-height:300px;white-space:pre;color:#39423B}
+.console-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-soft)}
+.cstat{padding:14px 18px} .cstat + .cstat{border-left:1px solid var(--line-soft)}
+.cstat .k{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.cstat .v{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.cstat .d{font-size:12px;color:var(--muted)}
+
+/* ---------- pinned statement ---------- */
+.statement-zone{height:240vh;position:relative}
+.statement-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 24px}
+.statement{max-width:980px;text-align:center;font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.22}
+.statement .w{opacity:.18;transition:opacity .12s linear}
+.statement .w.hl{background:linear-gradient(100deg,var(--sage-deep),var(--amber-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.statement-tag{position:absolute;top:96px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-deep);white-space:nowrap}
+
+/* ---------- agent walkthrough ---------- */
+.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);margin-top:52px;align-items:start}
+.walk-steps{display:flex;flex-direction:column}
+.walk-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.32;transition:opacity .5s var(--ease)}
+.walk-step.active{opacity:1}
+.walk-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--amber-deep);letter-spacing:.1em}
+.walk-step h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;margin:12px 0 12px;line-height:1.08}
+.walk-step h3 .tool{color:var(--sage-deep)}
+.walk-step p{color:var(--muted);font-size:16.5px;line-height:1.65;margin:0;max-width:480px}
+.walk-tag{display:inline-flex;align-self:flex-start;margin-top:20px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:var(--forest);background:var(--sage-soft);border:1px solid var(--sage);border-radius:999px;padding:6px 13px}
+.walk-visual{position:sticky;top:96px;height:min(560px,calc(100vh - 140px));border-radius:24px;padding:10px;background:linear-gradient(150deg,var(--sage),var(--sage-soft) 45%,var(--amber));box-shadow:var(--shadow)}
+.walk-stage{position:relative;height:100%;background:var(--panel);border-radius:16px;overflow:hidden}
+.artifact{position:absolute;inset:0;padding:clamp(20px,3vw,32px);opacity:0;transform:translateY(16px) scale(.985);transition:opacity .55s var(--ease),transform .55s var(--ease);pointer-events:none;display:flex;flex-direction:column}
+.artifact.active{opacity:1;transform:none;pointer-events:auto}
+.artifact .a-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.artifact .a-title{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--forest)}
+.artifact .a-badge{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;background:#FBF0D3;color:var(--amber-ink);border:1px solid #E7CF9A;border-radius:999px;padding:4px 10px}
+.artifact .a-foot{margin-top:auto;padding-top:16px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.artifact .a-foot b{color:var(--ink)}
+.log-lines{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:2;color:#39423B;overflow:hidden}
+.log-lines .t{color:var(--faint)} .log-lines .ok{color:var(--sage-deep);font-weight:700} .log-lines .bad{color:#B05C2A;font-weight:700}
+.report-excerpt{font-size:14.5px;line-height:1.75;color:#39423B;overflow:hidden}
+.report-excerpt h4{margin:0 0 10px;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
+.report-excerpt .mono{font-size:12px;color:var(--faint)}
+
+/* ---------- problem / proof / report / judge ---------- */
 .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .problem-card{padding:26px}
 .problem-card .icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px}
 .problem-card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.015em}
 .problem-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
 .ic-sage{background:var(--sage-soft)}.ic-amber{background:#FBF0D3}.ic-ink{background:var(--ink)}
-
-/* ---------- crew ---------- */
-.crew-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.crew-card{padding:26px 24px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.crew-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.crew-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sage),var(--amber))}
-.crew-num{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--faint)}
-.crew-card h3{margin:10px 0 8px;font-size:19px;letter-spacing:-.02em}
-.crew-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
-.crew-tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft);border-radius:999px;padding:4px 11px}
-.crew-note{text-align:center;color:var(--muted);font-size:14.5px;margin-top:26px}
-.crew-note b{color:var(--ink)}
-
-/* ---------- proof table ---------- */
 .proof-card{margin-top:40px;overflow:hidden}
 .proof-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 28px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft)}
 .proof-head h3{margin:0;font-size:18px;letter-spacing:-.02em}
 .proof-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:16px 28px 10px}
+th{text-align:left;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:16px 28px 10px}
 td{padding:15px 28px;border-top:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
-td:first-child{font-weight:650;white-space:nowrap}
-td .arrow-cell{color:var(--faint);padding:0 4px}
-.badge-pass{display:inline-flex;align-items:center;gap:6px;background:var(--sage-soft);color:var(--sage-deep);font-weight:750;font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
-.badge-amber{display:inline-flex;align-items:center;gap:6px;background:#FBF0D3;color:var(--amber-ink);font-weight:750;font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
-
-/* ---------- report / log ---------- */
+td:first-child{font-weight:700;white-space:nowrap}
+.badge-pass{display:inline-flex;align-items:center;gap:6px;background:var(--sage-soft);color:var(--sage-deep);font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.badge-amber{display:inline-flex;align-items:center;gap:6px;background:#FBF0D3;color:var(--amber-ink);font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
 .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;align-items:start}
 .code-card{overflow:hidden}
-.code-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft)}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft)}
 .code-head h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
-.code-head .file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--faint)}
-pre{margin:0;padding:20px 22px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px;line-height:1.65;color:#39423B;max-height:380px;overflow:auto;background:#fff}
-pre::-webkit-scrollbar{width:8px}pre::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
-
-/* ---------- judge links / CTA ---------- */
-.judge{margin:72px 0 0;border-radius:28px;padding:clamp(34px,5vw,56px);text-align:center;background:linear-gradient(130deg,var(--sage-soft),#F3ECD8 55%,var(--amber));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.judge h2{margin-top:0}
-.judge .lede{color:rgba(28,36,32,.7)}
+.code-head .file{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint)}
+pre{margin:0;padding:20px 22px;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.65;color:#39423B;max-height:380px;overflow:auto;background:#fff}
+pre::-webkit-scrollbar,.run-list::-webkit-scrollbar{width:8px}pre::-webkit-scrollbar-thumb,.run-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.judge{margin:76px 0 0;border-radius:28px;padding:clamp(34px,5vw,56px);text-align:center;background:linear-gradient(130deg,var(--sage-soft),#F3ECD8 55%,var(--amber));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.judge h2{margin-top:0}.judge .lede{color:rgba(28,36,32,.7)}
 .judge-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 footer{padding:52px 24px 40px;text-align:center;color:var(--faint);font-size:13.5px;line-height:1.8}
 footer .logo{justify-content:center;margin-bottom:8px}
-footer a{color:var(--muted);text-decoration:none;font-weight:600}
-footer a:hover{color:var(--ink)}
-
-.meta-short{display:none}
-@media(max-width:640px){.meta-short{display:inline}}
+footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{color:var(--ink)}
 
 /* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .console-grid{grid-template-columns:210px minmax(0,1fr) 308px}
+}
 @media(max-width:900px){
-  .crew-grid{grid-template-columns:repeat(2,1fr)}
   .problem-grid{grid-template-columns:1fr}
   .report-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .tl{grid-template-columns:repeat(2,1fr);gap:22px 14px}
-  .tl::before{display:none}
+  .console-grid{grid-template-columns:1fr;min-height:0}
+  .pane + .pane{border-left:0;border-top:1px solid var(--line-soft)}
+  .run-list{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:6px;scrollbar-width:none}
+  .run-list::-webkit-scrollbar{display:none}
+  .run-item{flex:0 0 auto;width:auto;border:1px solid var(--line-soft);background:var(--panel)}
+  .run-item:hover{transform:none}
+  .pane-foot{display:none}
+  .walk{display:flex;flex-direction:column;gap:0;margin-top:36px}
+  .walk-visual{order:-1;width:100%;align-self:stretch;flex:none}
+  .walk-visual{top:12px;height:340px;z-index:5;margin-bottom:8px}
+  .walk-step{min-height:62vh;justify-content:flex-start;padding-top:44px}
+  .console-stats{grid-template-columns:repeat(2,1fr)}
+  .cstat:nth-child(3){border-left:0}.cstat:nth-child(n+3){border-top:1px solid var(--line-soft)}
 }
 @media(max-width:640px){
   .pillnav{display:none}
-  .nav{padding:14px 16px}
-  .logo{font-size:17px;gap:8px}
-  .logo-mark{width:24px;height:24px;border-radius:7px}
+  .nav{padding:14px 16px}.logo{font-size:17px;gap:8px}.logo-mark{width:24px;height:24px;border-radius:7px}
   .nav-cta{padding:10px 16px;font-size:13.5px;min-height:44px}
-  .hero{padding:104px 20px 36px}
+  .hero{padding:104px 20px 18px}
   .chip{font-size:12px;padding:6px 12px;max-width:100%;text-align:center;line-height:1.35}
-  h1{font-size:44px;margin:22px 0 16px}
+  h1{font-size:46px;margin:22px 0 16px}
   .sub{font-size:16px;line-height:1.6}
   .hero-ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:26px}
   .hero-ctas .btn{width:100%;justify-content:center;min-height:52px;font-size:15.5px;padding:14px 20px}
   .hero-note{font-size:12.5px;line-height:1.65;margin-top:16px;padding:0 6px}
-  .wrap{padding:0 16px}
-  .product-card{border-radius:22px}
-  .product-bar{padding:12px 16px}
-  .product-url{display:none}
-  .product-body{padding:14px}
-  .gate-banner{padding:20px;border-radius:18px;gap:14px}
-  .gate-label{font-size:11px;letter-spacing:.11em}
-  .gate-verdict{font-size:48px;gap:12px;margin-top:6px}
-  .gate-sub{font-size:14.5px;line-height:1.5}
-  .gate-meta{text-align:left;width:100%;border-top:1px solid rgba(28,36,32,.14);padding-top:12px;font-size:13px;line-height:1.7}
-  .meta-long{display:none}
-  .stats{gap:10px;margin-top:10px}
-  .stat{padding:14px;border-radius:16px}
-  .stat .k{font-size:11px;letter-spacing:.05em;white-space:nowrap}
-  .stat .v{font-size:28px}
-  .stat .d{font-size:12.5px;line-height:1.45}
-  .timeline{margin-top:18px;padding-top:18px}
-  .tl{grid-template-columns:1fr;gap:20px}
-  .tl::before{display:block;left:15px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--sage),var(--amber))}
-  .tl-step{display:grid;grid-template-columns:32px 1fr;column-gap:14px;text-align:left;padding:0}
-  .tl-step .node{grid-row:1/4;margin:0}
-  .tl-step h3{margin:4px 0 3px;font-size:16px}
-  .tl-step p{font-size:14px}
-  .tl-step .when{justify-self:start;margin-top:8px}
-  section.block{padding:52px 0 4px}
+  .wrap{padding:0 14px}
+  .console-frame{padding:7px;border-radius:20px}
+  .console{border-radius:14px}
+  .pane{padding:14px}
+  .console-title{font-size:11.5px}
+  .shift-timer{font-size:11.5px}
+  .finding{padding:11px 12px}
+  .status{margin-left:0}
+  .diff{font-size:11px;padding:12px}
+  .gate-big .to{font-size:52px}.gate-big .from{font-size:32px}
+  .cstat{padding:12px 14px}.cstat .v{font-size:22px}
+  .statement-zone{height:220vh}
+  .statement{font-size:29px;line-height:1.3}
+  .statement-tag{top:64px;font-size:11px}
+  section.block{padding:56px 0 4px}
   h2{font-size:30px;line-height:1.12;margin:12px auto}
   .lede{font-size:15.5px;line-height:1.6}
-  .problem-grid,.crew-grid,.report-grid{gap:12px;margin-top:28px}
-  .crew-grid{grid-template-columns:1fr}
-  .problem-card,.crew-card{padding:22px}
-  .crew-card:hover{transform:none}
-  .proof-card{margin-top:28px}
-  .proof-head{padding:20px;gap:10px}
+  .walk-visual{height:320px;border-radius:20px;padding:7px}
+  .walk-stage{border-radius:14px}
+  .artifact{padding:16px}
+  .artifact .gate-big .to{font-size:46px}.artifact .gate-big .from{font-size:28px}
+  .artifact .a-head{margin-bottom:12px}.artifact .a-foot{font-size:12.5px}
+  .walk-step{min-height:58vh;padding-top:36px}
+  .walk-step p{font-size:15.5px}
+  .problem-grid,.report-grid{gap:12px;margin-top:28px}
+  .problem-card{padding:22px}
+  .proof-card{margin-top:28px}.proof-head{padding:20px;gap:10px}
   .proof-scroll{overflow:visible!important}
-  table,tbody,tr,td{display:block;width:100%}
-  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}thead{display:none}
   tbody tr{padding:18px 20px;border-top:1px solid var(--line-soft)}
   tbody tr:first-child{border-top:none}
   td{padding:0;border-top:none;font-size:14.5px}
   td:first-child{white-space:normal;font-size:16px;margin-bottom:10px}
-  td[data-label]{position:relative;padding:8px 0 8px 86px;border-top:1px dashed var(--line-soft);text-align:left}
-  td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:11px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+  td[data-label]{position:relative;padding:8px 0 8px 86px;border-top:1px dashed var(--line-soft)}
+  td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:11px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
   td[data-label] .muted{display:block;margin-top:2px}
-  .code-head{padding:14px 18px;flex-wrap:wrap;gap:4px 12px}
-  .code-head .file{font-size:11px}
-  pre{padding:16px 18px;font-size:12px;line-height:1.6;max-height:320px;-webkit-overflow-scrolling:touch}
+  .code-head{padding:14px 18px;flex-wrap:wrap;gap:4px 12px}.code-head .file{font-size:11px}
+  pre{padding:16px 18px;font-size:11.8px;line-height:1.6;max-height:320px;-webkit-overflow-scrolling:touch}
   .judge{margin-top:56px;border-radius:22px;padding:30px 20px}
   .judge-links{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
   .judge-links .btn{width:100%;justify-content:center;min-height:52px}
-  footer{padding:42px 20px 34px}
-  footer a{display:inline-block;padding:6px 2px}
+  footer{padding:42px 20px 34px}footer a{display:inline-block;padding:6px 2px}
 }
-@media(max-width:380px){
-  h1{font-size:40px}
-  .chip{font-size:11.5px}
-  .gate-verdict{font-size:44px}
-  .stat .k{font-size:10.5px}
-  .nav-cta{padding:10px 14px}
-}
+@media(max-width:380px){h1{font-size:41px}.chip{font-size:11.5px}.nav-cta{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv,.reveal-word,.fade-up{opacity:1;transform:none;filter:none}
+  .console-frame{transform:none!important}
+  .statement .w{opacity:1!important}
+  .walk-step{opacity:1}
+  .pulse,.run-dot.live{animation:none}
 }
 </style>
 </head>
@@ -272,60 +314,206 @@ footer a:hover{color:var(--ink)}
     <a href="#proof">Proof</a>
     <a href="#report">Report</a>
   </nav>
-  <a class="nav-cta" href="https://github.com/societyhatematt/greengate">GitHub <span class="arrow">&rarr;</span></a>
+  <a class="nav-cta" href="https://github.com/societyhatematt/greengate">GitHub <span aria-hidden="true">&rarr;</span></a>
 </header>
 
 <section class="hero">
   <div class="hero-inner">
     <span class="chip fade-up"><span class="pulse"></span> Night Shift &middot; Tirion + Omega &middot; crew on shift</span>
-    <h1 id="headline">Wake up to a <span class="hl">green gate.</span></h1>
-    <p class="sub fade-up" style="animation-delay:.45s">An overnight crew of Omega agents that hunts flaky tests and Sonar issues, fixes only what is proven safe through Tirion, and leaves a morning report. Nothing merges on a guess.</p>
-    <div class="hero-ctas fade-up" style="animation-delay:.6s">
+    <h1><span class="line" id="headline-a">Wake up to a</span><span class="line"><span class="reveal-word hl" style="animation-delay:.34s">green gate.</span></span></h1>
+    <p class="sub fade-up" style="animation-delay:.5s">An overnight crew of Omega agents that hunts flaky tests and Sonar issues, fixes only what is proven safe through Tirion, and leaves a morning report. Nothing merges on a guess.</p>
+    <div class="hero-ctas fade-up" style="animation-delay:.64s">
       <a class="btn btn-dark" href="#dashboard">See the crew at work</a>
       <a class="btn btn-light" href="#report">Read the morning report</a>
     </div>
-    <p class="hero-note fade-up" style="animation-delay:.75s">Built for <b>WeMakeDevs Night Shift</b> &middot; agents on <b>Future AGI Omega</b> &middot; fixes via <b>Sonar Tirion</b> &middot; gate on <b>SonarQube Cloud</b></p>
+    <p class="hero-note fade-up" style="animation-delay:.78s">Built for <b>WeMakeDevs Night Shift</b> &middot; agents on <b>Future AGI Omega</b> &middot; fixes via <b>Sonar Tirion</b> &middot; gate on <b>SonarQube Cloud</b></p>
   </div>
 </section>
 
 <main class="wrap">
 
-  <!-- product dashboard card -->
-  <section class="product rv" id="dashboard">
-    <div class="product-card">
-      <div class="product-bar">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="product-url">greengate-production.up.railway.app</span>
-        <span class="live-tag"><i></i>LIVE</span>
+  <!-- interactive console -->
+  <section class="console-zone" id="dashboard">
+    <div class="console-frame" id="console-frame">
+      <div class="console">
+        <div class="console-bar">
+          <span class="console-title">greengate &middot; night-shift console</span>
+          <span class="spacer"></span>
+          <span class="shift-timer"><span class="pulse" aria-hidden="true"></span>shift <b id="shift-timer">--:--:--</b></span>
+          <span class="live-tag"><span class="pulse" aria-hidden="true"></span>LIVE</span>
+        </div>
+
+        <div class="console-grid">
+          <!-- left: overnight runs -->
+          <div class="pane">
+            <div class="pane-head"><span class="pane-title">Overnight runs</span><span class="pane-count" id="runs-count">-</span></div>
+            <div class="resume-badge">
+              <div>
+                <span class="rb-tag">RESUMED AT STEP 3</span>
+                <p>Killed mid-shift, restarted from checkpoint. Finished fix skipped, never redone.</p>
+              </div>
+            </div>
+            <div class="run-list" id="run-list" role="listbox" aria-label="Overnight cycles"></div>
+            <div class="pane-foot" id="runs-foot">checkpoint <b>runs/state.json</b><br>resumes <b id="foot-resumes">-</b> &middot; cycle every <b>2 min</b></div>
+          </div>
+
+          <!-- center: findings -->
+          <div class="pane">
+            <div class="pane-head"><span class="pane-title">Findings</span><span class="pane-count" id="findings-count">6 tracked</span></div>
+            <div class="finding-list" id="finding-list"></div>
+          </div>
+
+          <!-- right: inspector -->
+          <div class="pane">
+            <div class="pane-head"><span class="pane-title">Inspector</span><span class="pane-count" id="insp-context">cycle -</span></div>
+            <div class="insp-tabs" role="tablist" aria-label="Inspector views">
+              <button class="insp-tab active" data-tab="diff" role="tab">Code Diff</button>
+              <button class="insp-tab" data-tab="reruns" role="tab">Test Reruns</button>
+              <button class="insp-tab" data-tab="gate" role="tab">Sonar Gate</button>
+              <button class="insp-tab" data-tab="checkpoint" role="tab">Checkpoint</button>
+            </div>
+            <div class="insp-panels">
+              <div class="insp-panel active" data-panel="diff">
+                <div class="diff"><span class="file">sample/src/pricing.js</span>
+<span class="ctx">  export function discountedTotal(items,percent) {</span>
+<span class="del">-   var total = 0;</span>
+<span class="add">+   let total = 0;</span>
+<span class="ctx">    for (const item of items) {</span>
+<span class="del">-     if (item.price == null) continue;</span>
+<span class="add">+     if (item.price === null ||</span>
+<span class="add">+         item.price === undefined) cont.;</span>
+<span class="ctx">      total += item.price;</span>
+<span class="ctx">    }</span>
+<span class="del">-   return total * (1 - percent/100)</span>
+<span class="del">-     + Math.random() * 0.02;</span>
+<span class="add">+   return Math.round(total *</span>
+<span class="add">+     (1 - percent/100) * 100) / 100;</span>
+<span class="ctx">  }</span></div>
+                <p class="insp-note" id="diff-note">The proven-safe patch: jitter removed, strict equality, deterministic total. Routed through Tirion, applied once, checkpointed.</p>
+              </div>
+              <div class="insp-panel" data-panel="reruns">
+                <div class="pane-title" style="margin-bottom:8px">Before fix &middot; 7 of 12 failed</div>
+                <div class="rerun-grid" id="rerun-before"></div>
+                <div class="pane-title" style="margin-bottom:8px">After fix &middot; 12 of 12 passed</div>
+                <div class="rerun-grid" id="rerun-after"></div>
+                <div class="bar-row"><span>pass rate</span><span class="bar"><i id="bar-before" style="width:42%"></i></span><span>5/12</span></div>
+                <div class="bar-row"><span>verified</span><span class="bar"><i id="bar-after" style="width:100%"></i></span><span>12/12</span></div>
+                <p class="insp-note" id="rerun-note">Scout reruns the suite twelve times per cycle. A flake has to show itself before Fixer touches code.</p>
+              </div>
+              <div class="insp-panel" data-panel="gate">
+                <div class="pane-title">SonarQube Cloud &middot; open issues</div>
+                <div class="gate-big"><span class="from" id="gate-before">4</span><span class="arr">&rarr;</span><span class="to" id="gate-after">0</span></div>
+                <div class="rating-row">
+                  <div class="rating"><b>A</b><span>Security</span></div>
+                  <div class="rating"><b>A</b><span>Reliability</span></div>
+                  <div class="rating"><b>A</b><span>Maintain.</span></div>
+                </div>
+                <span class="pass-pill" id="gate-pill">&#10003; Quality gate PASS</span>
+                <p class="insp-note">Live on SonarQube Cloud for <span class="mono">societyhatematt/greengate</span> on main. <a href="https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&amp;branch=main" style="font-weight:700">Open the gate &rarr;</a></p>
+              </div>
+              <div class="insp-panel" data-panel="checkpoint">
+                <div class="state-json" id="state-json">loading checkpoint...</div>
+                <p class="insp-note">Written after every cycle. Kill the process and the crew resumes here, skipping finished steps.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-stats">
+          <div class="cstat"><div class="k">Cycles done</div><div class="v" id="cycles">-</div><div class="d">one every 2 minutes</div></div>
+          <div class="cstat"><div class="k">Test runs</div><div class="v" id="runs">-</div><div class="d">sample suite reruns</div></div>
+          <div class="cstat"><div class="k">Flaky failures</div><div class="v" id="fails">-</div><div class="d">caught with evidence</div></div>
+          <div class="cstat"><div class="k">Resumes</div><div class="v" id="resumes">-</div><div class="d">after pull-the-plug</div></div>
+        </div>
       </div>
-      <div class="product-body">
-        <div class="gate-banner">
-          <div>
-            <div class="gate-label">SonarQube Cloud quality gate</div>
-            <div class="gate-verdict"><span id="gate">Checking</span><span class="tick" id="gate-tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-            <div class="gate-sub" id="gate-sub">Scout, Fixer, Gatekeeper and Reporter on Omega.</div>
-          </div>
-          <div class="gate-meta">
-            Issues <b id="gate-before">-</b> &rarr; <b id="gate-after">-</b><br>
-            <span class="meta-long">Security / Reliability / Maintainability </span><span class="meta-short">Ratings </span><b>A / A / A</b><br>
-            <span id="run-started">Run started -</span>
-          </div>
-        </div>
+    </div>
+  </section>
 
-        <div class="stats">
-          <div class="stat"><div class="k">Cycles done</div><div class="v" id="cycles">-</div><div class="d">one every 2 minutes</div></div>
-          <div class="stat"><div class="k">Test runs</div><div class="v" id="runs">-</div><div class="d">sample suite reruns</div></div>
-          <div class="stat"><div class="k">Flaky failures</div><div class="v" id="fails">-</div><div class="d">caught with evidence</div></div>
-          <div class="stat"><div class="k">Resumes</div><div class="v" id="resumes">-</div><div class="d">after pull-the-plug</div></div>
-        </div>
+  <!-- pinned statement -->
+  <section class="statement-zone" id="statement-zone" aria-label="Why GreenGate">
+    <div class="statement-sticky">
+      <span class="statement-tag">The night shift rule</span>
+      <p class="statement" id="statement">Your tests shouldn't wait for morning. GreenGate hunts flakes, verifies every fix through Tirion, and only opens a PR when the gate turns green.</p>
+    </div>
+  </section>
 
-        <div class="timeline">
-          <div class="timeline-title">One night shift, four agents</div>
-          <div class="tl">
-            <div class="tl-step"><span class="node">1</span><h3>Scout</h3><p>Reruns the suite until the flake shows itself.</p><span class="when">7 of 12 failed</span></div>
-            <div class="tl-step"><span class="node">2</span><h3>Fixer</h3><p>Routes only the proven-safe patch through Tirion.</p><span class="when">fix applied</span></div>
-            <div class="tl-step"><span class="node">3</span><h3>Gatekeeper</h3><p>Re-verifies tests and the Sonar gate before merge.</p><span class="when">12 of 12 passed</span></div>
-            <div class="tl-step"><span class="node">4</span><h3>Reporter</h3><p>Writes fixed, skipped, risky in plain words.</p><span class="when">report ready</span></div>
+  <!-- agent walkthrough -->
+  <section class="block" id="crew" style="padding-top:20px">
+    <div class="eyebrow rv">How the crew works</div>
+    <h2 class="rv">One night shift, four agents.</h2>
+    <p class="lede rv">The crew runs on Future AGI Omega, checkpoints after every cycle, and survives being killed mid-shift. Scroll the shift.</p>
+    <div class="walk">
+      <div class="walk-steps" id="walk-steps">
+        <article class="walk-step" data-agent="0">
+          <span class="walk-num">01 / SCOUT</span>
+          <h3>Prove the flake, <span class="tool">don't guess it.</span></h3>
+          <p>Scout reruns the suite twelve times every cycle and records every failure with receipts. On the first cycle, seven of twelve runs failed on the same jittery pricing test. That is evidence, not a hunch.</p>
+          <span class="walk-tag">7 of 12 failed &middot; cycle 1</span>
+        </article>
+        <article class="walk-step" data-agent="1">
+          <span class="walk-num">02 / FIXER</span>
+          <h3>Fixes route through <span class="tool">Tirion.</span></h3>
+          <p>Fixer sends only the proven-safe patch through Sonar Tirion: remove the random jitter, strict equality, deterministic totals. Anything Tirion cannot verify is rolled back and held for a human.</p>
+          <span class="walk-tag">patch applied once &middot; checkpointed</span>
+        </article>
+        <article class="walk-step" data-agent="2">
+          <span class="walk-num">03 / GATEKEEPER</span>
+          <h3>The <span class="tool">SonarQube</span> gate decides.</h3>
+          <p>Gatekeeper re-runs the suite and recounts Sonar issues every cycle. PASS means twelve of twelve green, zero open issues, and the SonarQube Cloud quality gate green on main. Otherwise: hold.</p>
+          <span class="walk-tag">issues 4 &rarr; 0 &middot; gate PASS</span>
+        </article>
+        <article class="walk-step" data-agent="3">
+          <span class="walk-num">04 / REPORTER</span>
+          <h3>Wake up to a <span class="tool">morning report.</span></h3>
+          <p>Reporter writes fixed, skipped, and risky in plain words after every cycle, with the full run log beside it. No dashboard theatre: the report below is fetched live from the repo.</p>
+          <span class="walk-tag">report + log &middot; live below</span>
+        </article>
+      </div>
+      <div class="walk-visual" aria-hidden="true">
+        <div class="walk-stage">
+          <div class="artifact active" data-artifact="0">
+            <div class="a-head"><span class="a-title">scout &middot; rerun evidence</span><span class="a-badge">CYCLE 1</span></div>
+            <div class="rerun-grid" id="walk-reruns"></div>
+            <div class="log-lines">
+              <span class="t">[12:01:29]</span> [Scout] sample tests <span class="bad">5/12 passed</span><br>
+              <span class="t">[12:01:29]</span> failures=7 cumulativeFailures=7<br>
+              <span class="t">[12:01:29]</span> [Gatekeeper] issues: 4 in sample
+            </div>
+            <p class="a-foot"><b>Flake proven.</b> Same test, seven failures, one jittery line: <span class="mono">pricing.js:8</span>.</p>
+          </div>
+          <div class="artifact" data-artifact="1">
+            <div class="a-head"><span class="a-title">fixer &middot; tirion session</span><span class="a-badge">PATCH</span></div>
+            <div class="diff"><span class="file">sample/src/pricing.js</span>
+<span class="del">-   var total = 0;</span>
+<span class="add">+   let total = 0;</span>
+<span class="del">-   if (item.price == null) continue;</span>
+<span class="add">+   if (item.price === null ||</span>
+<span class="add">+       item.price === undefined) continue;</span>
+<span class="del">-   + Math.random() * 0.02;</span>
+<span class="add">+   deterministic, rounded total</span></div>
+            <p class="a-foot"><b>Applied once, then checkpointed.</b> On resume, Fixer logs <span class="mono">skipping redo</span> instead of touching finished work.</p>
+          </div>
+          <div class="artifact" data-artifact="2">
+            <div class="a-head"><span class="a-title">gatekeeper &middot; sonarqube cloud</span><span class="a-badge">MAIN</span></div>
+            <div class="gate-big"><span class="from">4</span><span class="arr">&rarr;</span><span class="to">0</span></div>
+            <div class="rating-row">
+              <div class="rating"><b>A</b><span>Security</span></div>
+              <div class="rating"><b>A</b><span>Reliability</span></div>
+              <div class="rating"><b>A</b><span>Maintain.</span></div>
+            </div>
+            <span class="pass-pill">&#10003; Quality gate PASS</span>
+            <p class="a-foot"><b>Verified every cycle:</b> 12/12 tests, zero issues, gate green before anything merges.</p>
+          </div>
+          <div class="artifact" data-artifact="3">
+            <div class="a-head"><span class="a-title">reporter &middot; morning report</span><span class="a-badge">LIVE</span></div>
+            <div class="report-excerpt" id="walk-report">
+              <h4>GreenGate morning report</h4>
+              <span class="mono" id="walk-report-meta">loading...</span><br><br>
+              <b>Fixed</b><br>pricing.js: jitter removed, var to let, == to ===<br><br>
+              <b>Quality gate</b><br>Issues 4 to 0 &middot; verdict PASS, safe to merge<br><br>
+              <b>Skipped / risky</b><br>Anything unverified is held for a human.
+            </div>
+            <p class="a-foot"><b>Plain words, every cycle.</b> The full report and log are live further down this page.</p>
           </div>
         </div>
       </div>
@@ -354,20 +542,6 @@ footer a:hover{color:var(--ink)}
         <p>An agent that edits code overnight must prove what changed and why. Every GreenGate fix is checkpointed, logged, and resumable.</p>
       </div>
     </div>
-  </section>
-
-  <!-- crew -->
-  <section class="block" id="crew">
-    <div class="eyebrow rv">How the crew works</div>
-    <h2 class="rv">Four agents. One rule: never merge on a guess.</h2>
-    <p class="lede rv">The crew runs on Future AGI Omega, checkpoints after every cycle, and survives being killed mid-shift. Finished work is never redone.</p>
-    <div class="crew-grid">
-      <div class="card crew-card rv"><div class="crew-num">AGENT 01</div><h3>Scout</h3><p>Reruns the sample suite twelve times per cycle and records every failure, so a flake is proven, not suspected.</p><span class="crew-tag">evidence first</span></div>
-      <div class="card crew-card rv rv-d1"><div class="crew-num">AGENT 02</div><h3>Fixer</h3><p>Sends only the proven-safe patch through Sonar Tirion: deterministic code, strict equality, no loose ends.</p><span class="crew-tag">fixes via Tirion</span></div>
-      <div class="card crew-card rv rv-d2"><div class="crew-num">AGENT 03</div><h3>Gatekeeper</h3><p>Re-runs the suite and recounts Sonar-style issues. PASS means twelve of twelve green and zero issues.</p><span class="crew-tag">gate or hold</span></div>
-      <div class="card crew-card rv rv-d3"><div class="crew-num">AGENT 04</div><h3>Reporter</h3><p>Writes the morning report after every cycle: what was fixed, what was skipped, what is risky for a human.</p><span class="crew-tag">plain words</span></div>
-    </div>
-    <p class="crew-note rv">Pull the plug mid-shift and the crew <b>resumes from checkpoint</b> on restart, skipping the finished fix. That test is in the log below.</p>
   </section>
 
   <!-- proof -->
@@ -435,43 +609,187 @@ footer a:hover{color:var(--ink)}
 </footer>
 
 <script>
-// headline word-by-word reveal
+var REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// headline word reveal, "green gate." stays together
 (function(){
-  var h=document.getElementById('headline');
-  var words=[['Wake',0],['up',1],['to',2],['a',3]];
-  h.innerHTML=words.map(function(w){return '<span class="reveal-word" style="animation-delay:'+(0.08*w[1])+'s">'+w[0]+'</span>';}).join(' ')
-    +' <span class="reveal-word hl" style="animation-delay:.32s">green</span> <span class="reveal-word hl" style="animation-delay:.4s">gate.</span>';
+  var h=document.getElementById('headline-a');
+  h.innerHTML=['Wake','up','to','a'].map(function(w,i){
+    return '<span class="reveal-word" style="animation-delay:'+(0.08*i)+'s">'+w+'</span>';
+  }).join(' ');
 })();
-// scroll reveal
+// scroll reveals
 (function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.05,rootMargin:'0px 0px -30px 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 })();
+// findings data
+var FINDINGS=[
+ {sev:'HIGH',cls:'sev-high',status:'FIXED',st:'st-fixed',tab:'reruns',title:'Flaky test: discountedTotal jitter',loc:'sample/src/pricing.js:8 · S4507',body:'Math.random in the total made 7 of 12 runs fail. Proven by Scout, removed by Fixer.'},
+ {sev:'MED',cls:'sev-med',status:'FIXED',st:'st-fixed',tab:'diff',title:'Loose equality on price check',loc:'sample/src/pricing.js:5 · S1440',body:'== null swapped for strict null and undefined checks.'},
+ {sev:'MED',cls:'sev-med',status:'FIXED',st:'st-fixed',tab:'diff',title:'Loose equality in isFree',loc:'sample/src/pricing.js:12 · S1440',body:'== 0 swapped for === 0 so free means exactly zero.'},
+ {sev:'LOW',cls:'sev-low',status:'FIXED',st:'st-fixed',tab:'diff',title:'var declaration in pricing',loc:'sample/src/pricing.js:3 · S3504',body:'var total became let total. Small, safe, verified.'},
+ {sev:'MED',cls:'sev-med',status:'FIXED',st:'st-fixed',tab:'gate',title:'Workflow permissions too broad',loc:'.github/workflows/sonar.yml:2 · S8233',body:'SonarQube Cloud flagged it; workflow now runs contents: read only.'},
+ {sev:'LOW',cls:'sev-low',status:'SKIPPED',st:'st-skipped',tab:'gate',title:'Coverage reporting not wired',loc:'sonar-project.properties',body:'Held for a human. GreenGate never merges on a guess, and coverage needs a deliberate setup.'},
+ {sev:'MED',cls:'sev-med',status:'ROLLED BACK',st:'st-rolled',tab:'checkpoint',title:'First Tirion route, no provider',loc:'runs/tirion.log',body:'Rolled back to the proven-safe patch, then a real Tirion Copilot session landed the docs update.'}
+];
+var findingList=document.getElementById('finding-list');
+FINDINGS.forEach(function(f,i){
+  var b=document.createElement('button');
+  b.className='finding'+(i===0?' active':'');
+  b.innerHTML='<span class="finding-top"><span class="sev '+f.cls+'">'+f.sev+'</span><span class="status '+f.st+'">'+f.status+'</span></span>'
+    +'<h3>'+f.title+'</h3><span class="loc">'+f.loc+'</span><p>'+f.body+'</p>';
+  b.addEventListener('click',function(){
+    findingList.querySelectorAll('.finding').forEach(function(el){el.classList.remove('active');});
+    b.classList.add('active');
+    switchTab(f.tab);
+  });
+  findingList.appendChild(b);
+});
+document.getElementById('findings-count').textContent=FINDINGS.length+' tracked';
+// inspector tabs
+function switchTab(name){
+  document.querySelectorAll('.insp-tab').forEach(function(t){t.classList.toggle('active',t.dataset.tab===name);});
+  document.querySelectorAll('.insp-panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===name);});
+}
+document.querySelectorAll('.insp-tab').forEach(function(t){
+  t.addEventListener('click',function(){switchTab(t.dataset.tab);});
+});
+// rerun cells: before 5 pass 7 fail, after 12 pass
+function fillReruns(id,fails){
+  var el=document.getElementById(id);if(!el)return;el.innerHTML='';
+  for(var i=1;i<=12;i++){
+    var c=document.createElement('span');
+    var fail=fails.indexOf(i)>-1;
+    c.className='rerun-cell'+(fail?' fail':'');
+    c.textContent=fail?'✕':'✓';
+    c.title='run '+i+(fail?' failed':' passed');
+    el.appendChild(c);
+  }
+}
+fillReruns('rerun-before',[2,3,5,7,8,10,11]);
+fillReruns('rerun-after',[]);
+fillReruns('walk-reruns',[2,3,5,7,8,10,11]);
+// statement words
+(function(){
+  var el=document.getElementById('statement');
+  var hl={'Tirion,':1,'green.':1,'gate':1};
+  el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){
+    return '<span class="w'+(hl[w]?' hl':'')+'">'+w+'</span>';
+  }).join(' ');
+})();
+// scroll choreography: console tilt + statement scrub, one rAF loop
+(function(){
+  var frame=document.getElementById('console-frame');
+  var zone=document.getElementById('statement-zone');
+  var words=Array.prototype.slice.call(document.querySelectorAll('#statement .w'));
+  if(REDUCED){words.forEach(function(w){w.style.opacity=1;});return;}
+  var ticking=false;
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight;
+    var r=frame.getBoundingClientRect();
+    var p=clamp((vh-r.top)/(vh*0.85));
+    var e=1-Math.pow(1-p,3);
+    frame.style.transform='perspective(1200px) rotateX('+(6*(1-e)).toFixed(2)+'deg) scale('+(0.97+0.03*e).toFixed(4)+')';
+    var z=zone.getBoundingClientRect();
+    var total=zone.offsetHeight-vh;
+    var sp=total>0?clamp(-z.top/total):1;
+    var lit=sp*words.length*1.15;
+    words.forEach(function(w,i){
+      var o=clamp(lit-i);
+      w.style.opacity=(0.18+0.82*o).toFixed(3);
+    });
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+})();
+// agent walkthrough crossfade
+(function(){
+  var steps=Array.prototype.slice.call(document.querySelectorAll('.walk-step'));
+  var arts=Array.prototype.slice.call(document.querySelectorAll('.artifact'));
+  function activate(i){
+    steps.forEach(function(s,j){s.classList.toggle('active',i===j);});
+    arts.forEach(function(a,j){a.classList.toggle('active',i===j);});
+  }
+  activate(0);
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)activate(Number(e.target.dataset.agent));});
+  },{rootMargin:'-42% 0px -42% 0px'});
+  steps.forEach(function(s){io.observe(s);});
+})();
 // live state / report / log (paths injected per deploy target)
 var PATHS={state:'/state.json',report:'/report',log:'/log'};
-function fmtDate(iso){try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return iso;}}
+var shiftStart=null,selectedCycle=null;
+function pad(n){return String(n).padStart(2,'0');}
+setInterval(function(){
+  if(!shiftStart)return;
+  var s=Math.max(0,Math.floor((Date.now()-shiftStart)/1000));
+  document.getElementById('shift-timer').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
+},1000);
+function cycleTimes(log){
+  var map={},re=/\[([^\]]+)\] \[Omega\] Cycle (\d+) started/g,m;
+  while((m=re.exec(log))!==null)map[Number(m[2])]=m[1];
+  return map;
+}
+function fmtTime(iso){
+  try{return new Date(iso).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
+}
+function renderRuns(state,log){
+  var times=cycleTimes(log||'');
+  var list=document.getElementById('run-list');
+  var total=state.cycles;
+  document.getElementById('runs-count').textContent=total+' cycles';
+  if(selectedCycle===null||selectedCycle>total)selectedCycle=total;
+  list.innerHTML='';
+  var from=Math.max(1,total-9);
+  for(var c=total;c>=from;c--){
+    (function(c){
+      var b=document.createElement('button');
+      b.className='run-item'+(c===selectedCycle?' active':'');
+      var live=c===total;
+      var note=c===1?'flake proven · fix applied':(c===3?'resumed · fix skipped':'12/12 · PASS');
+      b.innerHTML='<span class="run-dot'+(live?' live':'')+'"></span>'
+        +'<span class="run-meta"><span class="run-name">Cycle '+c+(live?' · on shift':'')+'</span><br>'
+        +'<span class="run-sub">'+(times[c]?fmtTime(times[c])+' · ':'')+note+'</span></span>'
+        +'<span class="run-verdict">PASS</span>';
+      b.addEventListener('click',function(){
+        selectedCycle=c;
+        list.querySelectorAll('.run-item').forEach(function(el){el.classList.remove('active');});
+        b.classList.add('active');
+        document.getElementById('insp-context').textContent='cycle '+c;
+        switchTab(c===1?'reruns':'checkpoint');
+      });
+      list.appendChild(b);
+    })(c);
+  }
+  document.getElementById('insp-context').textContent='cycle '+selectedCycle;
+}
 async function load(){
   try{
     var s=await(await fetch(PATHS.state)).json();
+    shiftStart=new Date(s.startedAt).getTime();
     document.getElementById('cycles').textContent=s.cycles;
     document.getElementById('runs').textContent=s.flakes.runs;
     document.getElementById('fails').textContent=s.flakes.failures;
     document.getElementById('resumes').textContent=s.resumes;
+    document.getElementById('foot-resumes').textContent='x'+s.resumes;
     var pass=s.gateAfter===0;
-    document.getElementById('gate').textContent=pass?'PASS':'HOLD';
-    document.getElementById('gate-tick').style.background=pass?'var(--sage-deep)':'var(--amber-deep)';
-    document.getElementById('gate-sub').textContent=pass
-      ?'Issues '+s.gateBefore+' to '+s.gateAfter+'. Safe to merge, says Gatekeeper.'
-      :'Gate held. GreenGate never merges on a guess.';
     document.getElementById('gate-before').textContent=s.gateBefore;
     document.getElementById('gate-after').textContent=s.gateAfter;
-    document.getElementById('run-started').textContent='Run started '+fmtDate(s.startedAt);
+    document.getElementById('gate-pill').innerHTML=pass?'&#10003; Quality gate PASS':'Quality gate HOLD';
+    document.getElementById('state-json').textContent=JSON.stringify(s,null,2);
     document.getElementById('proof-badge').textContent=pass?'Gate PASS, 0 issues':'Gate HOLD';
     document.getElementById('proof-resumes').textContent='Resumed x'+s.resumes;
     document.getElementById('proof-cycles').textContent=s.cycles+' cycles, '+s.flakes.runs+' test runs';
-    document.getElementById('report-text').textContent=await(await fetch(PATHS.report)).text();
+    document.getElementById('walk-report-meta').textContent='cycles '+s.cycles+' · resumes '+s.resumes+' · gate '+(pass?'PASS':'HOLD');
+    var report=await(await fetch(PATHS.report)).text();
+    document.getElementById('report-text').textContent=report;
     var log=await(await fetch(PATHS.log)).text();
     document.getElementById('log-text').textContent=log.split('\n').filter(Boolean).slice(-28).join('\n');
+    renderRuns(s,log);
   }catch(e){/* keep last good render */}
 }
 load();setInterval(load,15000);

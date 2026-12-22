@@ -22,7 +22,7 @@ Submission draft: [docs/submission.md](docs/submission.md)
 
 ## Look
 
-![GreenGate landing, cream and sage identity, centered pill nav, grid hero, Wake up to a green gate headline, live quality gate PASS product card with cycles, test runs, flaky failures and resumes](docs/screenshots/dashboard.png)
+![GreenGate landing, cream forest gold identity, Wake up to a green gate headline, interactive night-shift console with overnight runs, findings and inspector](docs/screenshots/dashboard.png)
 
 GreenGate is an overnight agent crew that hunts flaky tests and Sonar
 issues, fixes only what is proven safe, and leaves a morning report.
