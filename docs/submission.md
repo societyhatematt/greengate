@@ -41,6 +41,9 @@ step is Fixer calling Tirion.
 
 ## Proof
 
+- Final run complete, 22 December 2026: **185 cycles, 4,440 sample
+  test runs, 7 flaky failures, 11 resumes, 360 of 360 active
+  minutes, issues 4 to 0, last verify 12 of 12, verdict PASS.**
 - Cycle 1: 7 of 12 sample runs failed (flake proven), 4 quality
   issues before, fix applied, verify 12 of 12, issues 4 to 0, PASS.
 - Pull the plug: the process was killed mid-shift and resumed from
@@ -69,7 +72,8 @@ step is Fixer calling Tirion.
 proven-flake threshold. 1:00 Tirion fix session, kept only if it
 verifies. 1:40 Pull the plug, restart, resume with no redo.
 2:10 Gate before/after on SonarQube Cloud, morning report.
-2:45 Live dashboard, last-cycle freshness, close.
+2:45 Live dashboard showing the completed run (185 cycles,
+4,440 test runs, PASS), close.
 
 ## Feedback
 

@@ -158,6 +158,12 @@ remaining budget, they do not reset the clock. The process was
 killed and resumed more than once on 22 December 2026, each resume
 is in the log, and the final log and morning report land in `runs/`.
 
+**Final run, 22 December 2026: complete.** 185 cycles, 4,440 sample
+test runs, 7 flaky failures observed (all in cycle 1), 11 resumes
+after interruption, 360 of 360 active minutes checkpointed, quality
+issues 4 to 0, last verify 12 of 12, verdict **PASS**. See
+[runs/morning-report.md](runs/morning-report.md).
+
 ## The sample target
 
 The faulty seed lives in `src/checks.mjs` (`FAULTY_PRICING`): `var`,

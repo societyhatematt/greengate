@@ -1,4 +1,4 @@
-<!-- GitHub Pages copy of public/index.html; fetch paths point at tracked runs/ files. Keep in sync. -->
+<!-- GitHub Pages copy of public/index.html; fetch tries tracked runs/ files and Railway aliases. Keep in sync. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -765,13 +765,36 @@ fillReruns('walk-reruns',[2,3,5,7,8,10,11]);
   },{rootMargin:'-42% 0px -42% 0px'});
   steps.forEach(function(s){io.observe(s);});
 })();
-// live state / report / log (paths injected per deploy target)
-var PATHS={state:'runs/state.json',report:'runs/morning-report.md',log:'runs/night-shift.log'};
-var shiftStart=null,selectedCycle=null;
+// Live state / report / log. Railway serves /state.json, /report and
+// /log from src/server.mjs; GitHub Pages serves the tracked runs/ files.
+// Try the host's native path first, then the other target, and reject
+// HTML fallbacks so a wrong path can never masquerade as data.
+var ON_PAGES=/\.github\.io$/i.test(location.hostname);
+var PATHS={
+  state:ON_PAGES?['runs/state.json','/state.json']:['/state.json','runs/state.json'],
+  report:ON_PAGES?['runs/morning-report.md','/report']:['/report','runs/morning-report.md'],
+  log:ON_PAGES?['runs/night-shift.log','/log']:['/log','runs/night-shift.log']
+};
+async function fetchFirst(paths,parse){
+  var lastError=null;
+  for(var i=0;i<paths.length;i++){
+    try{
+      var res=await fetch(paths[i],{cache:'no-store'});
+      if(!res.ok)throw new Error(paths[i]+' HTTP '+res.status);
+      var text=await res.text();
+      if(/^\s*<!doctype html/i.test(text))throw new Error(paths[i]+' returned HTML fallback');
+      return parse(text);
+    }catch(e){lastError=e;}
+  }
+  throw lastError||new Error('no data path available');
+}
+var shiftStart=null,shiftBudgetMs=null,selectedCycle=null;
 function pad(n){return String(n).padStart(2,'0');}
 setInterval(function(){
   if(!shiftStart)return;
-  var s=Math.max(0,Math.floor((Date.now()-shiftStart)/1000));
+  var elapsed=Date.now()-shiftStart;
+  if(shiftBudgetMs)elapsed=Math.min(elapsed,shiftBudgetMs);
+  var s=Math.max(0,Math.floor(elapsed/1000));
   document.getElementById('shift-timer').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
 },1000);
 function cycleTimes(log){
@@ -843,12 +866,14 @@ function fillStreams(log){
 }
 async function load(){
   try{
-    var s=await(await fetch(PATHS.state)).json();
+    var s=await fetchFirst(PATHS.state,function(text){var parsed=JSON.parse(text);if(!parsed||typeof parsed.cycles!=='number'||!parsed.flakes)throw new Error('state payload missing cycles/flakes');return parsed;});
+    shiftBudgetMs=s.budgetMs||null;
     shiftStart=Date.now()-((s.elapsedMs||(s.cycles*120000)));
     var lastAt=s.lastCycleAt?new Date(s.lastCycleAt).getTime():null;
     var ageMin=lastAt?Math.max(0,Math.round((Date.now()-lastAt)/60000)):null;
     var stale=ageMin===null||ageMin>5;
-    document.getElementById('live-label').textContent=stale?('STALE · last cycle '+(ageMin===null?'unknown':ageMin+'m ago')):('LIVE · last cycle '+ageMin+'m ago');
+    var complete=!!(s.budgetMs&&s.elapsedMs>=s.budgetMs);
+    document.getElementById('live-label').textContent=complete?'COMPLETE · 6h shift done':(stale?('STALE · last cycle '+(ageMin===null?'unknown':ageMin+'m ago')):('LIVE · last cycle '+ageMin+'m ago'));
     document.getElementById('cycles').textContent=s.cycles;
     document.getElementById('runs').textContent=s.flakes.runs;
     document.getElementById('fails').textContent=s.flakes.failures;
@@ -863,9 +888,9 @@ async function load(){
     document.getElementById('proof-resumes').textContent='Resumed x'+s.resumes;
     document.getElementById('proof-cycles').textContent=s.cycles+' cycles, '+s.flakes.runs+' test runs';
     document.getElementById('walk-report-meta').textContent='cycles '+s.cycles+' · resumes '+s.resumes+' · gate '+(pass?'PASS':'HOLD');
-    var report=await(await fetch(PATHS.report)).text();
+    var report=await fetchFirst(PATHS.report,function(text){return text;});
     document.getElementById('report-text').textContent=report;
-    var log=await(await fetch(PATHS.log)).text();
+    var log=await fetchFirst(PATHS.log,function(text){return text;});
     document.getElementById('log-text').textContent=log.split('\n').filter(Boolean).slice(-28).join('\n');
     renderRuns(s,log);
     fillStreams(log);
