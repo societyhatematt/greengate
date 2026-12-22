@@ -44,10 +44,10 @@ a{color:inherit}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #E7CF9A;background:#FBF0D3;color:var(--amber-ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);flex:none;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,125,79,.45)}70%{box-shadow:0 0 0 8px rgba(46,125,79,0)}100%{box-shadow:0 0 0 0 rgba(46,125,79,0)}}
-h1{font-size:clamp(46px,7vw,80px);line-height:1.0;letter-spacing:-.045em;font-weight:800;margin:18px 0 14px}
-h1 .line{display:block}
-h1 .hl{white-space:nowrap;background:linear-gradient(100deg,var(--sage-deep),#6FA05F 55%,var(--amber-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:650px;margin:0 auto}
+h1{font-size:clamp(46px,7vw,80px);line-height:1.08;letter-spacing:-.045em;font-weight:800;margin:18px 0 20px;padding-bottom:.1em}
+h1 .line{display:block;padding-bottom:.08em}
+h1 .hl{display:inline-block;white-space:nowrap;padding:0 .04em .16em;margin-bottom:-.08em;background:linear-gradient(100deg,var(--sage-deep),#6FA05F 55%,var(--amber-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:650px;margin:8px auto 0}
 .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
 .btn-dark{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)} .btn-dark:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
@@ -263,7 +263,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
   .nav-cta{padding:10px 16px;font-size:13.5px;min-height:44px}
   .hero{padding:104px 20px 18px}
   .chip{font-size:12px;padding:6px 12px;max-width:100%;text-align:center;line-height:1.35}
-  h1{font-size:46px;margin:22px 0 16px}
+  h1{font-size:46px;line-height:1.1;margin:22px 0 22px;padding-bottom:.14em}
   .sub{font-size:16px;line-height:1.6}
   .hero-ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:26px}
   .hero-ctas .btn{width:100%;justify-content:center;min-height:52px;font-size:15.5px;padding:14px 20px}
