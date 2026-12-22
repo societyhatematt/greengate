@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenGate, agents that work while you sleep</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F2EFF3;color:#211F26}
+.nav{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 28px}
+.logo{font-weight:800;letter-spacing:-.03em}.pillnav{background:#211F26;color:#FDFCFD;border-radius:999px;padding:10px 22px;display:flex;gap:26px;font-size:14px}
+.cta{background:#211F26;color:#FDFCFD;border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:650}
+.hero{padding:130px 24px 40px;text-align:center;background:radial-gradient(700px 320px at 50% 0,#E1DDE6,transparent)}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.045em;margin:14px 0}
+.sub{color:#65636D;font-size:18px;max-width:640px;margin:0 auto}
+.wrap{max-width:1140px;margin:0 auto;padding:24px}
+.card{background:#FDFCFD;border:1px solid #EAE7EC;border-radius:24px;padding:26px;box-shadow:0 18px 50px rgba(95,82,115,.10)}
+.grad{background:linear-gradient(135deg,#C8C1D9,#E1DDE6 52%,#D4B3C8)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:16px 0}
+.muted{color:#65636D}.big{font-size:42px;font-weight:800;letter-spacing:-.04em}.pass{color:#1d7a3a;font-weight:800}
+.chip{display:inline-block;border:1px solid #EAE7EC;background:#F7F5F8;border-radius:999px;padding:6px 12px;font-size:13px}
+pre{white-space:pre-wrap;background:#F7F5F8;border:1px solid #EAE7EC;border-radius:16px;padding:16px;max-height:320px;overflow:auto;font-size:13px}
+</style></head><body>
+<header class="nav"><div class="logo">GreenGate</div><nav class="pillnav"><span>Crew</span><span>Gate</span><span>Report</span></nav><a class="cta" href="#report">Morning report</a></header>
+<section class="hero"><span class="chip">Night Shift · Tirion + Omega</span>
+<h1>Wake up to<br>a green gate.</h1>
+<p class="sub">An overnight crew that hunts flaky tests and Sonar issues, fixes only what is proven safe, and leaves a morning report.</p></section>
+<main class="wrap">
+<section class="card grad"><div class="muted">Quality gate</div><div class="big" id="gate">Checking…</div><p id="gate-sub" class="muted">Scout, Fixer, Gatekeeper and Reporter on Omega.</p></section>
+<section class="grid" id="agents"></section>
+<section class="grid">
+<div class="card"><div class="muted">Cycles</div><div class="big" id="cycles">-</div></div>
+<div class="card"><div class="muted">Test runs</div><div class="big" id="runs">-</div></div>
+<div class="card"><div class="muted">Flaky failures caught</div><div class="big" id="fails">-</div></div>
+<div class="card"><div class="muted">Resumes</div><div class="big" id="resumes">-</div></div>
+</section>
+<section class="card" id="report"><h2>Morning report</h2><pre id="report-text">Run starting…</pre></section>
+<section class="card" style="margin-top:16px"><h2>Run log</h2><pre id="log-text">…</pre></section>
+</main>
+<script>
+const agents=[['Scout','Reruns tests, proves flakes with evidence'],['Fixer','Routes safe fixes through Tirion'],['Gatekeeper','Merges only if tests and gate pass'],['Reporter','Fixed, skipped, risky, in plain words']];
+document.getElementById('agents').innerHTML=agents.map(a=>`<div class="card"><h3>${a[0]}</h3><p class="muted">${a[1]}</p></div>`).join('');
+async function load(){try{const s=await(await fetch('/state.json')).json();
+document.getElementById('cycles').textContent=s.cycles;document.getElementById('runs').textContent=s.flakes.runs;
+document.getElementById('fails').textContent=s.flakes.failures;document.getElementById('resumes').textContent=s.resumes;
+const g=document.getElementById('gate');g.textContent=s.gateAfter===0?'PASS':'HOLD';g.className='big '+(s.gateAfter===0?'pass':'');
+document.getElementById('gate-sub').textContent=`Issues before ${s.gateBefore} · after ${s.gateAfter}`;
+document.getElementById('report-text').textContent=await(await fetch('/report')).text();
+document.getElementById('log-text').textContent=(await(await fetch('/log')).text()).split('\n').slice(-40).join('\n');
+}catch(e){}}
+load();setInterval(load,15000);
+</script></body></html>

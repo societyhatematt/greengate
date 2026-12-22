@@ -1,0 +1,22 @@
+{
+  "name": "greengate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Overnight agent crew that hunts flaky tests and Sonar issues, fixes only what is proven safe, and leaves a morning report.",
+  "scripts": {
+    "start": "node src/crew.mjs",
+    "demo": "GREENGATE_DURATION_MS=20000 GREENGATE_INTERVAL_MS=4000 node src/crew.mjs",
+    "serve": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@future-agi/omega": "^1.9.0",
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  }
+}
