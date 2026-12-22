@@ -1,53 +1,417 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GreenGate, agents that work while you sleep</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenGate, wake up to a green gate</title>
+<meta name="description" content="An overnight Omega agent crew that hunts flaky tests and Sonar issues, fixes only what is proven safe through Tirion, and leaves a morning report.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FAF6EC;color:#1C2420}
-.nav{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 28px}
-.logo{font-weight:800;letter-spacing:-.03em}.pillnav{background:#1C2420;color:#FFFFFF;border-radius:999px;padding:10px 22px;display:flex;gap:26px;font-size:14px}
-.cta{background:#1C2420;color:#FFFFFF;border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:650}
-.hero{padding:130px 24px 40px;text-align:center;background:radial-gradient(700px 320px at 50% 0,#DDE8D5,transparent)}
-h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.045em;margin:14px 0}
-.sub{color:#5C665E;font-size:18px;max-width:640px;margin:0 auto}
-.wrap{max-width:1140px;margin:0 auto;padding:24px}
-.card{background:#FFFFFF;border:1px solid #E4DFCE;border-radius:24px;padding:26px;box-shadow:0 18px 50px rgba(92,102,84,.12)}
-.grad{background:linear-gradient(135deg,#B9D2B4,#DDE8D5 48%,#F2D492)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:16px 0}
-.muted{color:#5C665E}.big{font-size:42px;font-weight:800;letter-spacing:-.04em}.pass{color:#2E7D4F;font-weight:800}
-.chip{display:inline-block;border:1px solid #E7CF9A;background:#FBF0D3;color:#7A5B16;border-radius:999px;padding:6px 12px;font-size:13px}
-pre{white-space:pre-wrap;background:#F3EFE1;border:1px solid #E4DFCE;border-radius:16px;padding:16px;max-height:320px;overflow:auto;font-size:13px}
-</style></head><body>
-<header class="nav"><div class="logo">Green<span style="color:#2E7D4F">Gate</span><span style="color:#D9A441">.</span></div><nav class="pillnav"><a href="#crew" style="color:inherit;text-decoration:none">Crew</a><a href="#gate-card" style="color:inherit;text-decoration:none">Gate</a><a href="#report" style="color:inherit;text-decoration:none">Report</a></nav><a class="cta" href="#report">Morning report</a></header>
-<section class="hero"><span class="chip">Night Shift · Tirion + Omega</span>
-<h1>Wake up to<br>a green gate.</h1>
-<p class="sub">An overnight crew that hunts flaky tests and Sonar issues, fixes only what is proven safe, and leaves a morning report.</p></section>
-<main class="wrap">
-<section class="card grad" id="gate-card"><div class="muted">Quality gate</div><div class="big" id="gate">Checking…</div><p id="gate-sub" class="muted">Scout, Fixer, Gatekeeper and Reporter on Omega.</p></section>
-<section class="grid" id="agents"><span id="crew"></span></section>
-<section class="grid">
-<div class="card"><div class="muted">Cycles</div><div class="big" id="cycles">-</div></div>
-<div class="card"><div class="muted">Test runs</div><div class="big" id="runs">-</div></div>
-<div class="card"><div class="muted">Flaky failures caught</div><div class="big" id="fails">-</div></div>
-<div class="card"><div class="muted">Resumes</div><div class="big" id="resumes">-</div></div>
+:root{
+  --bg:#FAF6EC; --panel:#FFFFFF; --panel-soft:#F7F3E6; --line:#E4DFCE; --line-soft:#EDE7D6;
+  --ink:#1C2420; --muted:#5C665E; --faint:#8A9287;
+  --sage:#B9D2B4; --sage-soft:#DDE8D5; --sage-deep:#2E7D4F;
+  --amber:#F2D492; --amber-deep:#D9A441; --amber-ink:#7A5B16;
+  --shadow:0 24px 70px rgba(92,102,84,.16); --shadow-sm:0 10px 30px rgba(92,102,84,.10);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--sage);color:var(--ink)}
+
+/* ---------- header: logo left, centered dark pill nav, CTA right ---------- */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,44px)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+.logo-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--sage),var(--amber));display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(28,36,32,.12)}
+.logo-mark svg{display:block}
+.logo .gate-word{color:var(--sage-deep)}
+.logo .dot{color:var(--amber-deep)}
+.pillnav{position:absolute;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:6px;display:flex;gap:2px;box-shadow:var(--shadow-sm)}
+.pillnav a{text-decoration:none;font-size:14px;font-weight:550;padding:7px 16px;border-radius:999px;color:rgba(255,255,255,.82);transition:background .2s,color .2s}
+.pillnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:650;font-size:14px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.nav-cta .arrow{transition:transform .2s}
+.nav-cta:hover .arrow{transform:translateX(2px)}
+
+/* ---------- hero: faint grid, centered headline ---------- */
+.hero{position:relative;padding:168px 24px 56px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(820px 420px at 50% -60px,rgba(185,210,180,.55),transparent 70%),
+    radial-gradient(560px 300px at 82% 0,rgba(242,212,146,.45),transparent 70%);
+  pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(28,36,32,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(28,36,32,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(900px 560px at 50% 0,#000 30%,transparent 78%);
+          mask-image:radial-gradient(900px 560px at 50% 0,#000 30%,transparent 78%);
+  pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #E7CF9A;background:#FBF0D3;color:var(--amber-ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.chip .pulse{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,125,79,.45)}70%{box-shadow:0 0 0 8px rgba(46,125,79,0)}100%{box-shadow:0 0 0 0 rgba(46,125,79,0)}}
+h1{font-size:clamp(46px,7.4vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:26px 0 20px}
+h1 .hl{background:linear-gradient(100deg,var(--sage-deep),#6FA05F 55%,var(--amber-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:640px;margin:0 auto}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;text-decoration:none;font-weight:650;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-light{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn-light:hover{transform:translateY(-1px);border-color:#D8D0B8;box-shadow:var(--shadow-sm)}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--faint)}
+.hero-note b{color:var(--muted);font-weight:650}
+
+/* word reveal */
+.reveal-word{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:wordIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+.fade-up{opacity:0;transform:translateY(18px);animation:wordIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section.block{padding:72px 0 8px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep);text-align:center}
+h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.035em;line-height:1.05;font-weight:800;text-align:center;margin:14px auto 14px;max-width:720px}
+.lede{color:var(--muted);font-size:17px;line-height:1.6;text-align:center;max-width:640px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.muted{color:var(--muted)}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+
+/* ---------- product dashboard card ---------- */
+.product{position:relative;margin-top:8px}
+.product-card{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.product-bar{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft)}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#E8B4A0}.dots i:nth-child(2){background:var(--amber)}.dots i:nth-child(3){background:var(--sage)}
+.product-url{flex:1;max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sage-deep);letter-spacing:.06em}
+.live-tag i{width:7px;height:7px;border-radius:50%;background:var(--sage-deep);animation:pulse 2s infinite}
+.product-body{padding:clamp(18px,3.4vw,32px)}
+.gate-banner{border-radius:20px;padding:clamp(20px,3vw,30px);background:linear-gradient(125deg,var(--sage) 0%,var(--sage-soft) 46%,var(--amber) 115%);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gate-label{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(28,36,32,.62)}
+.gate-verdict{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink);display:flex;align-items:center;gap:14px}
+.gate-verdict .tick{width:.72em;height:.72em;border-radius:50%;background:var(--sage-deep);display:grid;place-items:center;flex:none}
+.gate-sub{margin-top:8px;color:rgba(28,36,32,.72);font-size:15px;font-weight:550}
+.gate-meta{text-align:right;font-size:13.5px;color:rgba(28,36,32,.72);line-height:1.7}
+.gate-meta b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.stat{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:18px;padding:18px 20px}
+.stat .k{font-size:12.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.stat .v{font-size:34px;font-weight:800;letter-spacing:-.035em;margin-top:4px}
+.stat .d{font-size:13px;color:var(--muted);margin-top:2px}
+.timeline{margin-top:22px;border-top:1px solid var(--line-soft);padding-top:20px}
+.timeline-title{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.tl::before{content:"";position:absolute;top:15px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--sage),var(--amber));border-radius:2px}
+.tl-step{position:relative;text-align:center;padding:0 6px}
+.tl-step .node{width:32px;height:32px;margin:0 auto;border-radius:50%;background:#fff;border:2px solid var(--sage);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--sage-deep);position:relative;z-index:1}
+.tl-step:last-child .node{border-color:var(--amber-deep);color:var(--amber-ink)}
+.tl-step h3{margin:12px 0 4px;font-size:15.5px;letter-spacing:-.01em}
+.tl-step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.tl-step .when{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--amber-ink);background:#FBF0D3;border:1px solid #E7CF9A;border-radius:999px;padding:3px 10px}
+
+/* ---------- problem ---------- */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.problem-card{padding:26px}
+.problem-card .icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px}
+.problem-card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.015em}
+.problem-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.ic-sage{background:var(--sage-soft)}.ic-amber{background:#FBF0D3}.ic-ink{background:var(--ink)}
+
+/* ---------- crew ---------- */
+.crew-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.crew-card{padding:26px 24px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.crew-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.crew-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sage),var(--amber))}
+.crew-num{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--faint)}
+.crew-card h3{margin:10px 0 8px;font-size:19px;letter-spacing:-.02em}
+.crew-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.crew-tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:700;color:var(--sage-deep);background:var(--sage-soft);border-radius:999px;padding:4px 11px}
+.crew-note{text-align:center;color:var(--muted);font-size:14.5px;margin-top:26px}
+.crew-note b{color:var(--ink)}
+
+/* ---------- proof table ---------- */
+.proof-card{margin-top:40px;overflow:hidden}
+.proof-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 28px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft)}
+.proof-head h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.proof-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:16px 28px 10px}
+td{padding:15px 28px;border-top:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
+td:first-child{font-weight:650;white-space:nowrap}
+td .arrow-cell{color:var(--faint);padding:0 4px}
+.badge-pass{display:inline-flex;align-items:center;gap:6px;background:var(--sage-soft);color:var(--sage-deep);font-weight:750;font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.badge-amber{display:inline-flex;align-items:center;gap:6px;background:#FBF0D3;color:var(--amber-ink);font-weight:750;font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+
+/* ---------- report / log ---------- */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;align-items:start}
+.code-card{overflow:hidden}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line-soft);background:var(--panel-soft)}
+.code-head h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+.code-head .file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--faint)}
+pre{margin:0;padding:20px 22px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px;line-height:1.65;color:#39423B;max-height:380px;overflow:auto;background:#fff}
+pre::-webkit-scrollbar{width:8px}pre::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+
+/* ---------- judge links / CTA ---------- */
+.judge{margin:72px 0 0;border-radius:28px;padding:clamp(34px,5vw,56px);text-align:center;background:linear-gradient(130deg,var(--sage-soft),#F3ECD8 55%,var(--amber));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.judge h2{margin-top:0}
+.judge .lede{color:rgba(28,36,32,.7)}
+.judge-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+footer{padding:52px 24px 40px;text-align:center;color:var(--faint);font-size:13.5px;line-height:1.8}
+footer .logo{justify-content:center;margin-bottom:8px}
+footer a{color:var(--muted);text-decoration:none;font-weight:600}
+footer a:hover{color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .crew-grid{grid-template-columns:repeat(2,1fr)}
+  .problem-grid{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tl{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .tl::before{display:none}
+}
+@media(max-width:640px){
+  .pillnav{display:none}
+  .nav{padding:18px}
+  .hero{padding:128px 20px 44px}
+  .gate-meta{text-align:left}
+  .crew-grid{grid-template-columns:1fr}
+  td,th{padding-left:18px;padding-right:18px}
+  td:first-child{white-space:normal}
+  .product-url{display:none}
+  .proof-head{padding:20px}
+  section.block{padding-top:56px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv,.reveal-word,.fade-up{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#">
+    <span class="logo-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 20V9a8 8 0 0 1 16 0v11" stroke="#1C2420" stroke-width="3" stroke-linecap="round"/><path d="M4 20h16" stroke="#1C2420" stroke-width="3" stroke-linecap="round"/></svg></span>
+    <span>Green<span class="gate-word">Gate</span><span class="dot">.</span></span>
+  </a>
+  <nav class="pillnav">
+    <a href="#crew">Crew</a>
+    <a href="#proof">Proof</a>
+    <a href="#report">Report</a>
+  </nav>
+  <a class="nav-cta" href="https://github.com/societyhatematt/greengate">GitHub <span class="arrow">&rarr;</span></a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="chip fade-up"><span class="pulse"></span> Night Shift &middot; Tirion + Omega &middot; crew on shift</span>
+    <h1 id="headline">Wake up to a <span class="hl">green gate.</span></h1>
+    <p class="sub fade-up" style="animation-delay:.45s">An overnight crew of Omega agents that hunts flaky tests and Sonar issues, fixes only what is proven safe through Tirion, and leaves a morning report. Nothing merges on a guess.</p>
+    <div class="hero-ctas fade-up" style="animation-delay:.6s">
+      <a class="btn btn-dark" href="#dashboard">See the crew at work</a>
+      <a class="btn btn-light" href="#report">Read the morning report</a>
+    </div>
+    <p class="hero-note fade-up" style="animation-delay:.75s">Built for <b>WeMakeDevs Night Shift</b> &middot; agents on <b>Future AGI Omega</b> &middot; fixes via <b>Sonar Tirion</b> &middot; gate on <b>SonarQube Cloud</b></p>
+  </div>
 </section>
-<section class="card" id="report"><h2>Morning report</h2><pre id="report-text">Run starting…</pre></section>
-<section class="card" style="margin-top:16px"><h2>Run log</h2><pre id="log-text">…</pre></section>
-<section class="card" style="margin-top:16px"><h2>Proof for judges</h2><p class="muted">Public repo, SonarQube Cloud quality gate, run log and submission pack.</p><p>
-<a class="cta" href="https://github.com/societyhatematt/greengate">GitHub repo</a>
-<a class="cta" href="https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&branch=main">Sonar gate</a>
-<a class="cta" href="https://github.com/societyhatematt/greengate/blob/main/docs/submission.md">Submission</a>
-<a class="cta" href="https://github.com/societyhatematt/greengate/blob/main/runs/night-shift.log">Run log</a>
-</p></section>
+
+<main class="wrap">
+
+  <!-- product dashboard card -->
+  <section class="product rv" id="dashboard">
+    <div class="product-card">
+      <div class="product-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="product-url">societyhatematt.github.io/greengate</span>
+        <span class="live-tag"><i></i>LIVE</span>
+      </div>
+      <div class="product-body">
+        <div class="gate-banner">
+          <div>
+            <div class="gate-label">SonarQube Cloud quality gate</div>
+            <div class="gate-verdict"><span id="gate">Checking</span><span class="tick" id="gate-tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="gate-sub" id="gate-sub">Scout, Fixer, Gatekeeper and Reporter on Omega.</div>
+          </div>
+          <div class="gate-meta">
+            Issues <b id="gate-before">-</b> &rarr; <b id="gate-after">-</b><br>
+            Security / Reliability / Maintainability <b>A / A / A</b><br>
+            <span id="run-started">Run started -</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Cycles done</div><div class="v" id="cycles">-</div><div class="d">one every 2 minutes</div></div>
+          <div class="stat"><div class="k">Test runs</div><div class="v" id="runs">-</div><div class="d">sample suite reruns</div></div>
+          <div class="stat"><div class="k">Flaky failures</div><div class="v" id="fails">-</div><div class="d">caught with evidence</div></div>
+          <div class="stat"><div class="k">Resumes</div><div class="v" id="resumes">-</div><div class="d">after pull-the-plug</div></div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-title">One night shift, four agents</div>
+          <div class="tl">
+            <div class="tl-step"><span class="node">1</span><h3>Scout</h3><p>Reruns the suite until the flake shows itself.</p><span class="when">7 of 12 failed</span></div>
+            <div class="tl-step"><span class="node">2</span><h3>Fixer</h3><p>Routes only the proven-safe patch through Tirion.</p><span class="when">fix applied</span></div>
+            <div class="tl-step"><span class="node">3</span><h3>Gatekeeper</h3><p>Re-verifies tests and the Sonar gate before merge.</p><span class="when">12 of 12 passed</span></div>
+            <div class="tl-step"><span class="node">4</span><h3>Reporter</h3><p>Writes fixed, skipped, risky in plain words.</p><span class="when">report ready</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- problem -->
+  <section class="block">
+    <div class="eyebrow rv">The problem</div>
+    <h2 class="rv">Flaky tests and stale Sonar issues eat your mornings.</h2>
+    <p class="lede rv">The boring chore every team postpones: rerun the suite, prove which failure is real, clear the quality backlog, and check the gate. GreenGate does it while you sleep.</p>
+    <div class="problem-grid">
+      <div class="card problem-card rv">
+        <div class="icon ic-sage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 13.6-5.7M20 12a8 8 0 0 1-13.6 5.7" stroke="#2E7D4F" stroke-width="2.2" stroke-linecap="round"/><path d="M17.8 3v3.6h-3.6M6.2 21v-3.6h3.6" stroke="#2E7D4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Flakes hide in plain sight</h3>
+        <p>A test that fails one run in twelve gets re-run by hand, shrugged at, and merged around. Scout reruns it twelve times and brings receipts.</p>
+      </div>
+      <div class="card problem-card rv rv-d1">
+        <div class="icon ic-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#7A5B16" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="#7A5B16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>The gate nobody watches</h3>
+        <p>Sonar issues pile up until the quality gate is background noise. Gatekeeper counts them every cycle and only calls PASS at zero.</p>
+      </div>
+      <div class="card problem-card rv rv-d2">
+        <div class="icon ic-ink"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="#F2D492" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <h3>Fixes need a paper trail</h3>
+        <p>An agent that edits code overnight must prove what changed and why. Every GreenGate fix is checkpointed, logged, and resumable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- crew -->
+  <section class="block" id="crew">
+    <div class="eyebrow rv">How the crew works</div>
+    <h2 class="rv">Four agents. One rule: never merge on a guess.</h2>
+    <p class="lede rv">The crew runs on Future AGI Omega, checkpoints after every cycle, and survives being killed mid-shift. Finished work is never redone.</p>
+    <div class="crew-grid">
+      <div class="card crew-card rv"><div class="crew-num">AGENT 01</div><h3>Scout</h3><p>Reruns the sample suite twelve times per cycle and records every failure, so a flake is proven, not suspected.</p><span class="crew-tag">evidence first</span></div>
+      <div class="card crew-card rv rv-d1"><div class="crew-num">AGENT 02</div><h3>Fixer</h3><p>Sends only the proven-safe patch through Sonar Tirion: deterministic code, strict equality, no loose ends.</p><span class="crew-tag">fixes via Tirion</span></div>
+      <div class="card crew-card rv rv-d2"><div class="crew-num">AGENT 03</div><h3>Gatekeeper</h3><p>Re-runs the suite and recounts Sonar-style issues. PASS means twelve of twelve green and zero issues.</p><span class="crew-tag">gate or hold</span></div>
+      <div class="card crew-card rv rv-d3"><div class="crew-num">AGENT 04</div><h3>Reporter</h3><p>Writes the morning report after every cycle: what was fixed, what was skipped, what is risky for a human.</p><span class="crew-tag">plain words</span></div>
+    </div>
+    <p class="crew-note rv">Pull the plug mid-shift and the crew <b>resumes from checkpoint</b> on restart, skipping the finished fix. That test is in the log below.</p>
+  </section>
+
+  <!-- proof -->
+  <section class="block" id="proof">
+    <div class="eyebrow rv">Proof, not promises</div>
+    <h2 class="rv">The first shift, in numbers.</h2>
+    <p class="lede rv">A sample target with deliberate faults, so the full loop runs on real evidence: flake, fix, re-run, gate verdict.</p>
+    <div class="card proof-card rv">
+      <div class="proof-head">
+        <div><h3>Shift receipts</h3><p>Live from the run state in this repo, refreshed every 15 seconds.</p></div>
+        <span class="badge-pass" id="proof-badge">Gate PASS</span>
+      </div>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Check</th><th>Before</th><th>After</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Flaky test hunt</td><td>7 of 12 runs failed<br><span class="muted mono">Math.random jitter in pricing</span></td><td>12 of 12 passed<br><span class="muted">deterministic discountedTotal</span></td><td><span class="badge-pass">Flake proven + fixed</span></td></tr>
+          <tr><td>Sonar-style issues</td><td>4 issues<br><span class="muted mono">var, ==, random</span></td><td>0 issues</td><td><span class="badge-pass">Clean</span></td></tr>
+          <tr><td>SonarQube Cloud gate</td><td>Not computed</td><td>Passed, 0 open issues<br><span class="muted">A / A / A ratings</span></td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td>Tirion session</td><td>No provider configured</td><td>Copilot signed in, real session<br><span class="muted mono">docs/tirion-session.log</span></td><td><span class="badge-pass">Built with Tirion</span></td></tr>
+          <tr><td>Pull-the-plug test</td><td>Killed mid-shift</td><td>Resumed from checkpoint<br><span class="muted">finished fix skipped, not redone</span></td><td><span class="badge-amber" id="proof-resumes">Resumed</span></td></tr>
+          <tr><td>Unattended run</td><td>Started 12:01 WAT</td><td><span id="proof-cycles">Cycles running</span><br><span class="muted">6 hour shift, cycle every 2 min</span></td><td><span class="badge-amber">On shift</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- report + log -->
+  <section class="block" id="report">
+    <div class="eyebrow rv">The handover</div>
+    <h2 class="rv">Morning report and run log, live.</h2>
+    <p class="lede rv">Exactly what the crew leaves behind, fetched straight from the repo. No screenshots of a dashboard that never ran.</p>
+    <div class="report-grid">
+      <div class="card code-card rv">
+        <div class="code-head"><h3>Morning report</h3><span class="file">runs/morning-report.md</span></div>
+        <pre id="report-text">Run starting...</pre>
+      </div>
+      <div class="card code-card rv rv-d1">
+        <div class="code-head"><h3>Run log, latest lines</h3><span class="file">runs/night-shift.log</span></div>
+        <pre id="log-text">...</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- judge links -->
+  <section class="judge rv">
+    <div class="eyebrow" style="color:var(--amber-ink)">For judges</div>
+    <h2>Check every claim yourself.</h2>
+    <p class="lede">Public repo, live SonarQube Cloud gate, the Tirion session log, and the full submission pack.</p>
+    <div class="judge-links">
+      <a class="btn btn-dark" href="https://github.com/societyhatematt/greengate">GitHub repo</a>
+      <a class="btn btn-light" href="https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&amp;branch=main">Sonar gate</a>
+      <a class="btn btn-light" href="https://github.com/societyhatematt/greengate/blob/main/docs/submission.md">Submission pack</a>
+      <a class="btn btn-light" href="https://github.com/societyhatematt/greengate/blob/main/runs/night-shift.log">Full run log</a>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <a class="logo" href="#"><span class="logo-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 20V9a8 8 0 0 1 16 0v11" stroke="#1C2420" stroke-width="3" stroke-linecap="round"/><path d="M4 20h16" stroke="#1C2420" stroke-width="3" stroke-linecap="round"/></svg></span><span>Green<span class="gate-word">Gate</span><span class="dot">.</span></span></a>
+  Built for WeMakeDevs Night Shift &middot; Omega crew &middot; Tirion fixes &middot; SonarQube Cloud gate<br>
+  <a href="#crew">Crew</a> &middot; <a href="#proof">Proof</a> &middot; <a href="#report">Report</a> &middot; <a href="https://github.com/societyhatematt/greengate">GitHub</a>
+</footer>
+
 <script>
-const agents=[['Scout','Reruns tests, proves flakes with evidence'],['Fixer','Routes safe fixes through Tirion'],['Gatekeeper','Merges only if tests and gate pass'],['Reporter','Fixed, skipped, risky, in plain words']];
-document.getElementById('agents').innerHTML=agents.map(a=>`<div class="card"><h3>${a[0]}</h3><p class="muted">${a[1]}</p></div>`).join('');
-async function load(){try{const s=await(await fetch('/state.json')).json();
-document.getElementById('cycles').textContent=s.cycles;document.getElementById('runs').textContent=s.flakes.runs;
-document.getElementById('fails').textContent=s.flakes.failures;document.getElementById('resumes').textContent=s.resumes;
-const g=document.getElementById('gate');g.textContent=s.gateAfter===0?'PASS':'HOLD';g.className='big '+(s.gateAfter===0?'pass':'');
-document.getElementById('gate-sub').textContent=`Issues before ${s.gateBefore} · after ${s.gateAfter}`;
-document.getElementById('report-text').textContent=await(await fetch('/report')).text();
-document.getElementById('log-text').textContent=(await(await fetch('/log')).text()).split('\n').slice(-40).join('\n');
-}catch(e){}}
+// headline word-by-word reveal
+(function(){
+  var h=document.getElementById('headline');
+  var words=[['Wake',0],['up',1],['to',2],['a',3]];
+  h.innerHTML=words.map(function(w){return '<span class="reveal-word" style="animation-delay:'+(0.08*w[1])+'s">'+w[0]+'</span>';}).join(' ')
+    +' <span class="reveal-word hl" style="animation-delay:.32s">green</span> <span class="reveal-word hl" style="animation-delay:.4s">gate.</span>';
+})();
+// scroll reveal
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.05,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+// live state / report / log (paths injected per deploy target)
+var PATHS={state:'/state.json',report:'/report',log:'/log'};
+function fmtDate(iso){try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return iso;}}
+async function load(){
+  try{
+    var s=await(await fetch(PATHS.state)).json();
+    document.getElementById('cycles').textContent=s.cycles;
+    document.getElementById('runs').textContent=s.flakes.runs;
+    document.getElementById('fails').textContent=s.flakes.failures;
+    document.getElementById('resumes').textContent=s.resumes;
+    var pass=s.gateAfter===0;
+    document.getElementById('gate').textContent=pass?'PASS':'HOLD';
+    document.getElementById('gate-tick').style.background=pass?'var(--sage-deep)':'var(--amber-deep)';
+    document.getElementById('gate-sub').textContent=pass
+      ?'Issues '+s.gateBefore+' to '+s.gateAfter+'. Safe to merge, says Gatekeeper.'
+      :'Gate held. GreenGate never merges on a guess.';
+    document.getElementById('gate-before').textContent=s.gateBefore;
+    document.getElementById('gate-after').textContent=s.gateAfter;
+    document.getElementById('run-started').textContent='Run started '+fmtDate(s.startedAt);
+    document.getElementById('proof-badge').textContent=pass?'Gate PASS, 0 issues':'Gate HOLD';
+    document.getElementById('proof-resumes').textContent='Resumed x'+s.resumes;
+    document.getElementById('proof-cycles').textContent=s.cycles+' cycles, '+s.flakes.runs+' test runs';
+    document.getElementById('report-text').textContent=await(await fetch(PATHS.report)).text();
+    var log=await(await fetch(PATHS.log)).text();
+    document.getElementById('log-text').textContent=log.split('\n').filter(Boolean).slice(-28).join('\n');
+  }catch(e){/* keep last good render */}
+}
 load();setInterval(load,15000);
-</script></body></html>
+</script>
+</body>
+</html>

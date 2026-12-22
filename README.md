@@ -22,13 +22,16 @@ Submission draft: [docs/submission.md](docs/submission.md)
 
 ## Look
 
-![GreenGate dashboard, warm cream and sage identity, quality gate PASS, crew cards, cycles, test runs, flaky failures caught and resumes](docs/screenshots/dashboard.png)
+![GreenGate landing, cream and sage identity, centered pill nav, grid hero, Wake up to a green gate headline, live quality gate PASS product card with cycles, test runs, flaky failures and resumes](docs/screenshots/dashboard.png)
 
 GreenGate is an overnight agent crew that hunts flaky tests and Sonar
 issues, fixes only what is proven safe, and leaves a morning report.
-The dashboard has GreenGate's own identity: warm cream page, white
-panels, deep ink text, pill navigation, a sage to soft amber quality
-gate card, and green only where it means one thing, the gate passed.
+The landing page has GreenGate's own identity: warm cream page with a
+faint grid hero, white panels, deep ink text, centered dark pill
+navigation, a wide live product card with a sage to soft amber quality
+gate banner, crew timeline, proof table, and the morning report and
+run log fetched live from `runs/`. Green means one thing here, the
+gate passed.
 
 This is a hackathon build. The sample target in this repo starts with
 deliberate faults so the crew can prove the full loop on real
