@@ -1,28 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GreenGate, agents that work while you sleep</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F2EFF3;color:#211F26}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FAF6EC;color:#1C2420}
 .nav{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 28px}
-.logo{font-weight:800;letter-spacing:-.03em}.pillnav{background:#211F26;color:#FDFCFD;border-radius:999px;padding:10px 22px;display:flex;gap:26px;font-size:14px}
-.cta{background:#211F26;color:#FDFCFD;border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:650}
-.hero{padding:130px 24px 40px;text-align:center;background:radial-gradient(700px 320px at 50% 0,#E1DDE6,transparent)}
+.logo{font-weight:800;letter-spacing:-.03em}.pillnav{background:#1C2420;color:#FFFFFF;border-radius:999px;padding:10px 22px;display:flex;gap:26px;font-size:14px}
+.cta{background:#1C2420;color:#FFFFFF;border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:650}
+.hero{padding:130px 24px 40px;text-align:center;background:radial-gradient(700px 320px at 50% 0,#DDE8D5,transparent)}
 h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.045em;margin:14px 0}
-.sub{color:#65636D;font-size:18px;max-width:640px;margin:0 auto}
+.sub{color:#5C665E;font-size:18px;max-width:640px;margin:0 auto}
 .wrap{max-width:1140px;margin:0 auto;padding:24px}
-.card{background:#FDFCFD;border:1px solid #EAE7EC;border-radius:24px;padding:26px;box-shadow:0 18px 50px rgba(95,82,115,.10)}
-.grad{background:linear-gradient(135deg,#C8C1D9,#E1DDE6 52%,#D4B3C8)}
+.card{background:#FFFFFF;border:1px solid #E4DFCE;border-radius:24px;padding:26px;box-shadow:0 18px 50px rgba(92,102,84,.12)}
+.grad{background:linear-gradient(135deg,#B9D2B4,#DDE8D5 48%,#F2D492)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:16px 0}
-.muted{color:#65636D}.big{font-size:42px;font-weight:800;letter-spacing:-.04em}.pass{color:#1d7a3a;font-weight:800}
-.chip{display:inline-block;border:1px solid #EAE7EC;background:#F7F5F8;border-radius:999px;padding:6px 12px;font-size:13px}
-pre{white-space:pre-wrap;background:#F7F5F8;border:1px solid #EAE7EC;border-radius:16px;padding:16px;max-height:320px;overflow:auto;font-size:13px}
+.muted{color:#5C665E}.big{font-size:42px;font-weight:800;letter-spacing:-.04em}.pass{color:#2E7D4F;font-weight:800}
+.chip{display:inline-block;border:1px solid #E7CF9A;background:#FBF0D3;color:#7A5B16;border-radius:999px;padding:6px 12px;font-size:13px}
+pre{white-space:pre-wrap;background:#F3EFE1;border:1px solid #E4DFCE;border-radius:16px;padding:16px;max-height:320px;overflow:auto;font-size:13px}
 </style></head><body>
-<header class="nav"><div class="logo">GreenGate</div><nav class="pillnav"><span>Crew</span><span>Gate</span><span>Report</span></nav><a class="cta" href="#report">Morning report</a></header>
+<header class="nav"><div class="logo">Green<span style="color:#2E7D4F">Gate</span><span style="color:#D9A441">.</span></div><nav class="pillnav"><a href="#crew" style="color:inherit;text-decoration:none">Crew</a><a href="#gate-card" style="color:inherit;text-decoration:none">Gate</a><a href="#report" style="color:inherit;text-decoration:none">Report</a></nav><a class="cta" href="#report">Morning report</a></header>
 <section class="hero"><span class="chip">Night Shift · Tirion + Omega</span>
 <h1>Wake up to<br>a green gate.</h1>
 <p class="sub">An overnight crew that hunts flaky tests and Sonar issues, fixes only what is proven safe, and leaves a morning report.</p></section>
 <main class="wrap">
-<section class="card grad"><div class="muted">Quality gate</div><div class="big" id="gate">Checking…</div><p id="gate-sub" class="muted">Scout, Fixer, Gatekeeper and Reporter on Omega.</p></section>
-<section class="grid" id="agents"></section>
+<section class="card grad" id="gate-card"><div class="muted">Quality gate</div><div class="big" id="gate">Checking…</div><p id="gate-sub" class="muted">Scout, Fixer, Gatekeeper and Reporter on Omega.</p></section>
+<section class="grid" id="agents"><span id="crew"></span></section>
 <section class="grid">
 <div class="card"><div class="muted">Cycles</div><div class="big" id="cycles">-</div></div>
 <div class="card"><div class="muted">Test runs</div><div class="big" id="runs">-</div></div>
@@ -31,6 +31,12 @@ pre{white-space:pre-wrap;background:#F7F5F8;border:1px solid #EAE7EC;border-radi
 </section>
 <section class="card" id="report"><h2>Morning report</h2><pre id="report-text">Run starting…</pre></section>
 <section class="card" style="margin-top:16px"><h2>Run log</h2><pre id="log-text">…</pre></section>
+<section class="card" style="margin-top:16px"><h2>Proof for judges</h2><p class="muted">Public repo, SonarQube Cloud quality gate, run log and submission pack.</p><p>
+<a class="cta" href="https://github.com/societyhatematt/greengate">GitHub repo</a>
+<a class="cta" href="https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&branch=main">Sonar gate</a>
+<a class="cta" href="https://github.com/societyhatematt/greengate/blob/main/docs/submission.md">Submission</a>
+<a class="cta" href="https://github.com/societyhatematt/greengate/blob/main/runs/night-shift.log">Run log</a>
+</p></section>
 </main>
 <script>
 const agents=[['Scout','Reruns tests, proves flakes with evidence'],['Fixer','Routes safe fixes through Tirion'],['Gatekeeper','Merges only if tests and gate pass'],['Reporter','Fixed, skipped, risky, in plain words']];
