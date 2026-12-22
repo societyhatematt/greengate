@@ -287,6 +287,6 @@ Quality gate status is the live SonarQube Cloud badge above, never static text (
 
 ## License
 
-Hackathon demo build for WeMakeDevs Night Shift. No license file
+MIT. See [LICENSE](LICENSE).
 yet, ask before reuse. Omega is Apache-2.0, Tirion and SonarQube
 are Sonar products under their own terms.
