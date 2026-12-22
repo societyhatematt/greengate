@@ -599,7 +599,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
           <tr><td>SonarQube Cloud gate</td><td data-label="Before">Not computed</td><td data-label="After"><span id="proof-sonar">Checking SonarQube Cloud</span><br><span class="muted">live link, not a static claim</span></td><td data-label="Verdict"><span class="badge-pass">PASS</span></td></tr>
           <tr><td>Tirion session</td><td data-label="Before">No provider configured</td><td data-label="After">Copilot signed in, real session<br><span class="muted mono">docs/tirion-session.log</span></td><td data-label="Verdict"><span class="badge-pass">Built with Tirion</span></td></tr>
           <tr><td>Pull-the-plug test</td><td data-label="Before">Killed mid-shift</td><td data-label="After">Resumed from checkpoint<br><span class="muted">finished fix skipped, not redone</span></td><td data-label="Verdict"><span class="badge-amber" id="proof-resumes">Resumed</span></td></tr>
-          <tr><td>Unattended run</td><td data-label="Before">Started 12:01 WAT</td><td data-label="After"><span id="proof-cycles">Cycles running</span><br><span class="muted">6 hour shift, cycle every 2 min</span></td><td data-label="Verdict"><span class="badge-amber">On shift</span></td></tr>
+          <tr><td>Unattended run</td><td data-label="Before">Started 12:01 WAT</td><td data-label="After"><span id="proof-cycles">Cycles running</span><br><span class="muted">6 hour shift, cycle every 2 min</span></td><td data-label="Verdict"><span class="badge-amber" id="proof-shift">On shift</span></td></tr>
         </tbody>
       </table>
       </div>
@@ -886,6 +886,7 @@ async function load(){
     document.getElementById('proof-badge').textContent=pass?'Gate PASS, 0 issues':'Gate HOLD';
     document.getElementById('proof-resumes').textContent='Resumed x'+s.resumes;
     document.getElementById('proof-cycles').textContent=s.cycles+' cycles, '+s.flakes.runs+' test runs';
+    var ps=document.getElementById('proof-shift');if(ps)ps.textContent=complete?'Complete':'On shift';
     document.getElementById('walk-report-meta').textContent='cycles '+s.cycles+' · resumes '+s.resumes+' · gate '+(pass?'PASS':'HOLD');
     var report=await fetchFirst(PATHS.report,function(text){return text;});
     document.getElementById('report-text').textContent=report;
