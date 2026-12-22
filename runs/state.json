@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-12-22T11:01:26.597Z",
-  "cycles": 27,
+  "cycles": 43,
   "steps": {
     "fixPricing": "2026-12-22T11:01:33.232Z"
   },
@@ -8,10 +8,15 @@
     "sample/src/pricing.js: removed Math.random jitter (flaky source), var -> let, == -> ==="
   ],
   "flakes": {
-    "runs": 648,
+    "runs": 1032,
     "failures": 7
   },
   "gateBefore": 4,
   "gateAfter": 0,
-  "resumes": 3
+  "resumes": 10,
+  "budgetMs": 21600000,
+  "elapsedMs": 4402651,
+  "elapsedMsBase": 4396723,
+  "lastCycleAt": "2026-12-22T16:24:05.792Z",
+  "lastVerifyFailures": 0
 }

@@ -1,0 +1,26 @@
+name: GreenGate Night Shift
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  crew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Run Omega crew to cumulative 6h budget
+        run: npm start
+      - name: Commit run log and morning report
+        if: always()
+        run: |
+          git config user.name "GreenGate Crew"
+          git config user.email "greengate@users.noreply.github.com"
+          git add runs/night-shift.log runs/state.json runs/morning-report.md
+          git diff --cached --quiet || git commit -m "Night shift complete: 6h cumulative run log and morning report"
+          git push
