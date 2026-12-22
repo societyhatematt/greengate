@@ -3,3 +3,6 @@ node_modules/
 runs/*.log
 !runs/.gitkeep
 !runs/night-shift.log
+coverage/
+runs/demo/
+runs/crew.pid

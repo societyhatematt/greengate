@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GreenGate, wake up to a green gate</title>
-<meta name="description" content="An overnight Omega agent crew that hunts flaky tests and Sonar issues, fixes only what is proven safe through Tirion, and leaves a morning report.">
+<meta name="description" content="An overnight Omega agent crew that hunts flaky tests and Sonar issues, fixes only what is proven safe, via Tirion when its patch verifies, and leaves a morning report.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C2420'/%3E%3Cpath d='M18 50V30a14 14 0 0 1 28 0v20' stroke='%23B9D2B4' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Cpath d='M14 50h36' stroke='%23F2D492' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -343,7 +343,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
   <div class="hero-inner">
     <span class="chip fade-up"><span class="pulse"></span> Night Shift &middot; Tirion + Omega &middot; crew on shift</span>
     <h1><span class="line" id="headline-a">Wake up to a</span><span class="line"><span class="reveal-word hl" style="animation-delay:.34s">green gate.</span></span></h1>
-    <p class="sub fade-up" style="animation-delay:.5s">An overnight crew of Omega agents that hunts flaky tests and Sonar issues, fixes only what is proven safe through Tirion, and leaves a morning report. Nothing merges on a guess.</p>
+    <p class="sub fade-up" style="animation-delay:.5s">An overnight crew of Omega agents that hunts flaky tests and Sonar issues, fixes only what is proven safe, via Tirion when its patch verifies, and leaves a morning report. Nothing merges on a guess.</p>
     <div class="hero-ctas fade-up" style="animation-delay:.64s">
       <a class="btn btn-dark" href="#dashboard">See the crew at work</a>
       <a class="btn btn-light" href="#report">Read the morning report</a>
@@ -362,7 +362,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
           <span class="console-title">greengate &middot; night-shift console</span>
           <span class="spacer"></span>
           <span class="shift-timer"><span class="pulse" aria-hidden="true"></span>shift <b id="shift-timer">--:--:--</b></span>
-          <span class="live-tag"><span class="pulse" aria-hidden="true"></span>LIVE</span>
+          <span class="live-tag" id="live-tag"><span class="pulse" aria-hidden="true"></span><span id="live-label">LIVE</span></span>
         </div>
 
         <div class="console-grid">
@@ -411,7 +411,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
 <span class="add">+   return Math.round(total *</span>
 <span class="add">+     (1 - percent/100) * 100) / 100;</span>
 <span class="ctx">  }</span></div>
-                <p class="insp-note" id="diff-note">The proven-safe patch: jitter removed, strict equality, deterministic total. Routed through Tirion, applied once, checkpointed.</p>
+                <p class="insp-note" id="diff-note">The proven-safe patch: jitter removed, strict equality, deterministic total. Tirion is tried first and kept only if it verifies; otherwise a labelled deterministic fallback applies. Checkpointed once.</p>
               </div>
               <div class="insp-panel" data-panel="reruns">
                 <div class="pane-title" style="margin-bottom:8px">Before fix &middot; 7 of 12 failed</div>
@@ -430,7 +430,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
                   <div class="rating"><b>A</b><span>Reliability</span></div>
                   <div class="rating"><b>A</b><span>Maintain.</span></div>
                 </div>
-                <span class="pass-pill" id="gate-pill">&#10003; Quality gate PASS</span>
+                <span class="pass-pill" id="gate-pill">Quality gate checking</span>
                 <p class="insp-note">Live on SonarQube Cloud for <span class="mono">societyhatematt/greengate</span> on main. <a href="https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&amp;branch=main" style="font-weight:700">Open the gate &rarr;</a></p>
               </div>
               <div class="insp-panel" data-panel="checkpoint">
@@ -455,7 +455,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
   <section class="statement-zone" id="statement-zone" aria-label="Why GreenGate">
     <div class="statement-sticky">
       <span class="statement-tag">The night shift rule</span>
-      <p class="statement" id="statement">Your tests shouldn't wait for morning. GreenGate hunts flakes, verifies every fix through Tirion, and only opens a PR when the gate turns green.</p>
+      <p class="statement" id="statement">Your tests shouldn't wait for morning. GreenGate hunts flakes, verifies every fix through Tirion, and only calls it PR-ready when the gate turns green.</p>
     </div>
   </section>
 
@@ -588,7 +588,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
     <div class="card proof-card rv">
       <div class="proof-head">
         <div><h3>Shift receipts</h3><p>Live from the run state in this repo, refreshed every 15 seconds.</p></div>
-        <span class="badge-pass" id="proof-badge">Gate PASS</span>
+        <span class="badge-pass" id="proof-badge">Gate checking</span>
       </div>
       <div class="proof-scroll" style="overflow-x:auto">
       <table>
@@ -596,7 +596,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
         <tbody>
           <tr><td>Flaky test hunt</td><td data-label="Before">7 of 12 runs failed<br><span class="muted mono">Math.random jitter in pricing</span></td><td data-label="After">12 of 12 passed<br><span class="muted">deterministic discountedTotal</span></td><td data-label="Verdict"><span class="badge-pass">Flake proven + fixed</span></td></tr>
           <tr><td>Sonar-style issues</td><td data-label="Before">4 issues<br><span class="muted mono">var, ==, random</span></td><td data-label="After">0 issues</td><td data-label="Verdict"><span class="badge-pass">Clean</span></td></tr>
-          <tr><td>SonarQube Cloud gate</td><td data-label="Before">Not computed</td><td data-label="After">Passed, 0 open issues<br><span class="muted">A / A / A ratings</span></td><td data-label="Verdict"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td>SonarQube Cloud gate</td><td data-label="Before">Not computed</td><td data-label="After"><span id="proof-sonar">Checking SonarQube Cloud</span><br><span class="muted">live link, not a static claim</span></td><td data-label="Verdict"><span class="badge-pass">PASS</span></td></tr>
           <tr><td>Tirion session</td><td data-label="Before">No provider configured</td><td data-label="After">Copilot signed in, real session<br><span class="muted mono">docs/tirion-session.log</span></td><td data-label="Verdict"><span class="badge-pass">Built with Tirion</span></td></tr>
           <tr><td>Pull-the-plug test</td><td data-label="Before">Killed mid-shift</td><td data-label="After">Resumed from checkpoint<br><span class="muted">finished fix skipped, not redone</span></td><td data-label="Verdict"><span class="badge-amber" id="proof-resumes">Resumed</span></td></tr>
           <tr><td>Unattended run</td><td data-label="Before">Started 12:01 WAT</td><td data-label="After"><span id="proof-cycles">Cycles running</span><br><span class="muted">6 hour shift, cycle every 2 min</span></td><td data-label="Verdict"><span class="badge-amber">On shift</span></td></tr>
@@ -665,7 +665,7 @@ var FINDINGS=[
  {sev:'MED',cls:'sev-med',status:'FIXED',st:'st-fixed',tab:'diff',title:'Loose equality in isFree',loc:'sample/src/pricing.js:12 · S1440',body:'== 0 swapped for === 0 so free means exactly zero.'},
  {sev:'LOW',cls:'sev-low',status:'FIXED',st:'st-fixed',tab:'diff',title:'var declaration in pricing',loc:'sample/src/pricing.js:3 · S3504',body:'var total became let total. Small, safe, verified.'},
  {sev:'MED',cls:'sev-med',status:'FIXED',st:'st-fixed',tab:'gate',title:'Workflow permissions too broad',loc:'.github/workflows/sonar.yml:2 · S8233',body:'SonarQube Cloud flagged it; workflow now runs contents: read only.'},
- {sev:'LOW',cls:'sev-low',status:'SKIPPED',st:'st-skipped',tab:'gate',title:'Coverage reporting not wired',loc:'sonar-project.properties',body:'Held for a human. GreenGate never merges on a guess, and coverage needs a deliberate setup.'},
+ {sev:'LOW',cls:'sev-low',status:'FIXED',st:'st-fixed',tab:'gate',title:'Coverage reporting wired in CI',loc:'sonar-project.properties',body:'Node lcov coverage for the decision core uploads in CI; entrypoints and dashboard excluded from coverage only, still scanned.'},
  {sev:'MED',cls:'sev-med',status:'ROLLED BACK',st:'st-rolled',tab:'checkpoint',title:'First Tirion route, no provider',loc:'runs/tirion.log',body:'Rolled back to the proven-safe patch, then a real Tirion Copilot session landed the docs update.'}
 ];
 var findingList=document.getElementById('finding-list');
@@ -714,7 +714,7 @@ fillReruns('walk-reruns',[2,3,5,7,8,10,11]);
   words.forEach(function(w,i){
     var sp=document.createElement('span');
     sp.className='w'+(hl[w]?' hl':'');
-    var m=w.match(/^(.*?)([.,;:!?]+)$/);
+    var m=null;var last=w.charAt(w.length-1);if('.,;:!?'.indexOf(last)>-1){var cut=w.length;while(cut>0&&'.,;:!?'.indexOf(w.charAt(cut-1))>-1)cut--;if(cut>0)m=[w,w.slice(0,cut),w.slice(cut)];}
     if(m){sp.appendChild(document.createTextNode(m[1]));var pu=document.createElement('span');pu.className='punct';pu.textContent=m[2];sp.appendChild(pu);}
     else sp.textContent=w;
     el.appendChild(sp);
@@ -774,8 +774,7 @@ setInterval(function(){
   document.getElementById('shift-timer').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
 },1000);
 function cycleTimes(log){
-  var map={},re=/\[([^\]]+)\] \[Omega\] Cycle (\d+) started/g,m;
-  while((m=re.exec(log))!==null)map[Number(m[2])]=m[1];
+  var map={};(log||'').split('\n').forEach(function(l){var a=l.indexOf('] [Omega] Cycle ');if(a<0)return;var rest=l.slice(a+16);var sp=rest.indexOf(' started');if(sp<0)return;var n=Number(rest.slice(0,sp));if(n)map[n]=l.slice(1,l.indexOf(']'));});
   return map;
 }
 function fmtTime(iso){
@@ -803,13 +802,13 @@ function renderRuns(state,log){
         selectedCycle=c;
         list.querySelectorAll('.run-item').forEach(function(el){el.classList.remove('active');});
         b.classList.add('active');
-        document.getElementById('insp-context').textContent='cycle '+c;
+        document.getElementById('insp-context').textContent='cycle '+c+' · checkpoint shows latest';
         switchTab(c===1?'reruns':'checkpoint');
       });
       list.appendChild(b);
     })(c);
   }
-  document.getElementById('insp-context').textContent='cycle '+selectedCycle;
+  document.getElementById('insp-context').textContent='cycle '+selectedCycle+' · checkpoint shows latest';
 }
 
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
@@ -844,13 +843,17 @@ function fillStreams(log){
 async function load(){
   try{
     var s=await(await fetch(PATHS.state)).json();
-    shiftStart=new Date(s.startedAt).getTime();
+    shiftStart=Date.now()-((s.elapsedMs||(s.cycles*120000)));
+    var lastAt=s.lastCycleAt?new Date(s.lastCycleAt).getTime():null;
+    var ageMin=lastAt?Math.max(0,Math.round((Date.now()-lastAt)/60000)):null;
+    var stale=ageMin===null||ageMin>5;
+    document.getElementById('live-label').textContent=stale?('STALE · last cycle '+(ageMin===null?'unknown':ageMin+'m ago')):('LIVE · last cycle '+ageMin+'m ago');
     document.getElementById('cycles').textContent=s.cycles;
     document.getElementById('runs').textContent=s.flakes.runs;
     document.getElementById('fails').textContent=s.flakes.failures;
     document.getElementById('resumes').textContent=s.resumes;
     document.getElementById('foot-resumes').textContent='x'+s.resumes;
-    var pass=s.gateAfter===0;
+    var pass=s.gateAfter===0&&(s.lastVerifyFailures===0||s.lastVerifyFailures==null);
     document.getElementById('gate-before').textContent=s.gateBefore;
     document.getElementById('gate-after').textContent=s.gateAfter;
     document.getElementById('gate-pill').innerHTML=pass?'&#10003; Quality gate PASS':'Quality gate HOLD';

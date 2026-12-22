@@ -22,3 +22,15 @@ export function isFree(total) {
   return total === 0;
 }
 `;
+export const FAULTY_PRICING = `export function discountedTotal(items, percent) {
+  var total = 0;
+  for (const item of items) {
+    if (item.price == null) continue;
+    total += item.price;
+  }
+  return total * (1 - percent / 100) + Math.random() * 0.02;
+}
+export function isFree(total) {
+  return total == 0;
+}
+`;

@@ -3,7 +3,7 @@
 [![Night Shift](https://img.shields.io/badge/WeMakeDevs-Night%20Shift-1C2420)](https://www.wemakedevs.org/hackathons/nightshift)
 [![Omega](https://img.shields.io/badge/runs%20on-Future%20AGI%20Omega-B9D2B4)](https://github.com/future-agi/omega)
 [![Tirion](https://img.shields.io/badge/fixes%20via-Sonar%20Tirion-F2D492)](https://tirioncode.com)
-[![SonarQube](https://img.shields.io/badge/SonarQube%20Cloud-PASS%200%20issues-1cc88a)](#sonarqube-cloud)
+[![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=societyhatematt_greengate&metric=alert_status)](https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&branch=main)
 
 **Wake up to a green gate.**
 
@@ -18,7 +18,7 @@ Run log: [runs/night-shift.log](runs/night-shift.log)
 
 Morning report: [runs/morning-report.md](runs/morning-report.md)
 
-Submission draft: [docs/submission.md](docs/submission.md)
+Submission pack: [docs/submission.md](docs/submission.md)
 
 ## Look
 
@@ -33,9 +33,10 @@ gate banner, crew timeline, proof table, and the morning report and
 run log fetched live from `runs/`. Green means one thing here, the
 gate passed.
 
-This is a hackathon build. The sample target in this repo starts with
-deliberate faults so the crew can prove the full loop on real
-evidence: a flaky test, four quality issues, a fix, a re-run, and a
+This is a hackathon build. The sample target shipped with deliberate
+faults and the crew fixed it in cycle 1; `npm run demo:fresh`
+reseeds those faults into `runs/demo/` so a judge can replay the
+full loop: flaky test, four quality issues, a fix, a re-run, and a
 gate verdict. Nothing merges on a guess.
 
 ## Try it as a judge
@@ -54,12 +55,14 @@ gate verdict. Nothing merges on a guess.
    npm test
    ```
 
-3. Run the 20 second proof run. Scout reruns the sample suite,
-   Gatekeeper counts the quality issues, Fixer applies the proven
-   safe patch, Gatekeeper verifies, Reporter writes the handover.
+3. Run the reproducible fresh proof run. It reseeds the faulty
+   sample into `runs/demo/` with a fresh checkpoint (the committed
+   sample and the real run are untouched), Scout proves the flake,
+   Gatekeeper counts issues, Fixer tries Tirion first, Gatekeeper
+   verifies, Reporter writes the handover in `runs/demo/`.
 
    ```bash
-   npm run demo
+   npm run demo:fresh
    ```
 
 4. Open the live dashboard at https://greengate-production.up.railway.app and read the morning report
@@ -106,8 +109,8 @@ without redoing finished work.
 
 | Agent | Job |
 | --- | --- |
-| **Scout** | Reruns the sample test suite 12 times per cycle and records flaky failures as evidence. One failure is a rumour. Seven failures in twelve runs is a proven flake. |
-| **Fixer** | Routes the proven safe fix through Tirion CLI with `tirion --prompt`, so Sonar's coding agent makes the change with SonarQube checks in its loop. If Tirion needs provider login, Fixer logs the attempt in `runs/tirion.log` and applies the deterministic proven safe patch instead. The fallback is labelled, never hidden. |
+| **Scout** | Reruns the sample test suite 12 times per cycle and records flaky failures as evidence. The proven-flake threshold in code is at least 3 failures in 12 reruns. Below that, Fixer holds and touches nothing. |
+| **Fixer** | Routes the proven safe fix through Tirion CLI with `tirion --prompt`, so Sonar's coding agent makes the change with SonarQube checks in its loop. Tirion patch is kept only if it verifies (zero issues, clean reruns). If Tirion is unavailable or its patch fails verification, it is rolled back and the labelled deterministic patch applies instead. Never an unconditional overwrite. |
 | **Gatekeeper** | Reruns the tests and recounts quality issues after the fix. The verdict is PASS only if every test passes and issues reach zero. Anything else is HOLD, held for a human. |
 | **Reporter** | Writes `runs/morning-report.md` after every cycle: fixed, flaky evidence, quality gate before and after, skipped and risky. The handover a human reads with coffee. |
 
@@ -116,10 +119,12 @@ without redoing finished work.
 The three tools each do the job they are best at, and the crew is
 the wiring between them.
 
-- **Omega runs the crew.** `@future-agi/omega-core`,
-  `@future-agi/omega-sdk` and `@future-agi/omega-memory` power the
-  four agents, their turns and traces in the run log, and the
-  checkpoint state that makes a 6 hour unattended run trustworthy.
+- **Omega runs the crew.** `@future-agi/omega-core` registers the
+  four agents and records a trace per turn in the run log. Honest
+  scope: the Omega provider is Echo, Scout/Gatekeeper/Reporter run
+  deterministic tools with no LLM reasoning claimed; the one
+  model-backed step is Fixer calling Tirion. Checkpoint state in
+  `runs/state.json` makes the unattended run resumable.
   Kill the process mid-shift and the next start resumes from
   `runs/state.json`, skipping steps already marked done.
 - **Tirion makes the fix.** Fixer calls Tirion headlessly, agent to
@@ -147,18 +152,19 @@ First cycle of the 6 hour run, 22 December 2026, from
 | Reporter | Morning report written, cycle 1 checkpoint saved to `runs/state.json`. |
 | Pull the plug | Process killed mid-shift, restarted, log shows resumed from checkpoint at cycle 1 with the fix step done. Cycle 2 skipped redoing the fix, tests stayed 12 of 12, gate stayed PASS. |
 
-The full shift runs 6 hours from 12:01pm WAT on 22 December 2026,
-one cycle every 2 minutes. The final log and morning report land in
-`runs/` when the shift ends, around 6:02pm WAT the same day.
+The shift budget is 6 cumulative active hours, checkpointed in
+`runs/state.json` (`elapsedMs`/`budgetMs`); resumes spend only the
+remaining budget, they do not reset the clock. The process was
+killed and resumed more than once on 22 December 2026, each resume
+is in the log, and the final log and morning report land in `runs/`.
 
 ## The sample target
 
-`sample/src/pricing.js` starts with deliberate faults: `var`, loose
-equality, and `Math.random()` jitter in a pricing path, which makes
-`sample/test/pricing.test.mjs` pass or fail by luck. That is the
-point. A judge can watch Scout prove the flake with numbers, watch
-the fix land, and watch Gatekeeper refuse to call it green until
-the evidence says so.
+The faulty seed lives in `src/checks.mjs` (`FAULTY_PRICING`): `var`,
+loose equality, and `Math.random()` jitter in a pricing path, which
+makes the sample test pass or fail by luck. The committed
+`sample/src/pricing.js` is the fixed result of cycle 1;
+`npm run demo:fresh` reseeds the faults in isolation for replay.
 
 ## Architecture
 
@@ -197,7 +203,9 @@ runs/night-shift.log    Timestamped 6 hour run log
 runs/morning-report.md  Reporter handover, updated every cycle
 runs/state.json         Checkpoint state for resume
 runs/tirion.log         Tirion session evidence
-docs/submission.md      Night Shift submission draft and demo script
+docs/submission.md      Night Shift submission pack and demo script
+src/core.mjs            Unit-tested decision logic (threshold, verdict, budget)
+scripts/demo-fresh.mjs  Reseeds faulty sample for a reproducible judge demo
 docs/screenshots/       README screenshots
 sonar-project.properties SonarQube Cloud project config
 .github/workflows/sonar.yml SonarQube Cloud analysis on push
@@ -205,16 +213,19 @@ sonar-project.properties SonarQube Cloud project config
 
 ## SonarQube Cloud
 
-[![SonarQube](https://img.shields.io/badge/SonarQube%20Cloud-PASS%200%20issues-1cc88a)](https://sonarcloud.io/summary/new_code?id=societyhatematt_greengate)
+[![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=societyhatematt_greengate&metric=alert_status)](https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&branch=main)
 
-Quality gate: **PASSED, 0 issues** on main branch via SonarQube Cloud ([see details](https://sonarcloud.io/summary/new_code?id=societyhatematt_greengate)).
+Quality gate status is the live SonarQube Cloud badge above, never static text ([see details](https://sonarcloud.io/summary/overall?id=societyhatematt_greengate&branch=main)). CI runs unit tests, generates Node lcov coverage for the decision core, then scans.
 
 `sonar-project.properties` and `.github/workflows/sonar.yml` are active.
 
 ## Known limitations
 
-- **Tirion Copilot provider is signed in.** Fixer runs `tirion --prompt` with the signed-in GitHub Copilot provider. Fixes are made agent-to-agent and SonarQube checks run in the loop. Provider login step is complete, no fallback needed.
-- **Quality gate passes, 0 issues.** SonarQube Cloud is active and connected, reports PASS (see link above).
+- **Tirion Copilot provider is signed in** and a real Tirion session
+  in this repo is logged in `docs/tirion-session.log`. In the crew
+  loop Tirion is tried first and kept only if it verifies; the
+  labelled deterministic fallback exists for when it cannot.
+- **Quality gate is checked live, not claimed.** The badge and dashboard link to SonarQube Cloud; if the gate is red, the link shows red.
 
 - **One sample target.** The crew proves the loop on
   `sample/src/pricing.js`. Pointing Scout and Gatekeeper at an
