@@ -170,6 +170,9 @@ footer .logo{justify-content:center;margin-bottom:8px}
 footer a{color:var(--muted);text-decoration:none;font-weight:600}
 footer a:hover{color:var(--ink)}
 
+.meta-short{display:none}
+@media(max-width:640px){.meta-short{display:inline}}
+
 /* ---------- responsive ---------- */
 @media(max-width:900px){
   .crew-grid{grid-template-columns:repeat(2,1fr)}
@@ -181,15 +184,75 @@ footer a:hover{color:var(--ink)}
 }
 @media(max-width:640px){
   .pillnav{display:none}
-  .nav{padding:18px}
-  .hero{padding:128px 20px 44px}
-  .gate-meta{text-align:left}
-  .crew-grid{grid-template-columns:1fr}
-  td,th{padding-left:18px;padding-right:18px}
-  td:first-child{white-space:normal}
+  .nav{padding:14px 16px}
+  .logo{font-size:17px;gap:8px}
+  .logo-mark{width:24px;height:24px;border-radius:7px}
+  .nav-cta{padding:10px 16px;font-size:13.5px;min-height:44px}
+  .hero{padding:104px 20px 36px}
+  .chip{font-size:12px;padding:6px 12px;max-width:100%;text-align:center;line-height:1.35}
+  h1{font-size:44px;margin:22px 0 16px}
+  .sub{font-size:16px;line-height:1.6}
+  .hero-ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:26px}
+  .hero-ctas .btn{width:100%;justify-content:center;min-height:52px;font-size:15.5px;padding:14px 20px}
+  .hero-note{font-size:12.5px;line-height:1.65;margin-top:16px;padding:0 6px}
+  .wrap{padding:0 16px}
+  .product-card{border-radius:22px}
+  .product-bar{padding:12px 16px}
   .product-url{display:none}
-  .proof-head{padding:20px}
-  section.block{padding-top:56px}
+  .product-body{padding:14px}
+  .gate-banner{padding:20px;border-radius:18px;gap:14px}
+  .gate-label{font-size:11px;letter-spacing:.11em}
+  .gate-verdict{font-size:48px;gap:12px;margin-top:6px}
+  .gate-sub{font-size:14.5px;line-height:1.5}
+  .gate-meta{text-align:left;width:100%;border-top:1px solid rgba(28,36,32,.14);padding-top:12px;font-size:13px;line-height:1.7}
+  .meta-long{display:none}
+  .stats{gap:10px;margin-top:10px}
+  .stat{padding:14px;border-radius:16px}
+  .stat .k{font-size:11px;letter-spacing:.05em;white-space:nowrap}
+  .stat .v{font-size:28px}
+  .stat .d{font-size:12.5px;line-height:1.45}
+  .timeline{margin-top:18px;padding-top:18px}
+  .tl{grid-template-columns:1fr;gap:20px}
+  .tl::before{display:block;left:15px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--sage),var(--amber))}
+  .tl-step{display:grid;grid-template-columns:32px 1fr;column-gap:14px;text-align:left;padding:0}
+  .tl-step .node{grid-row:1/4;margin:0}
+  .tl-step h3{margin:4px 0 3px;font-size:16px}
+  .tl-step p{font-size:14px}
+  .tl-step .when{justify-self:start;margin-top:8px}
+  section.block{padding:52px 0 4px}
+  h2{font-size:30px;line-height:1.12;margin:12px auto}
+  .lede{font-size:15.5px;line-height:1.6}
+  .problem-grid,.crew-grid,.report-grid{gap:12px;margin-top:28px}
+  .crew-grid{grid-template-columns:1fr}
+  .problem-card,.crew-card{padding:22px}
+  .crew-card:hover{transform:none}
+  .proof-card{margin-top:28px}
+  .proof-head{padding:20px;gap:10px}
+  .proof-scroll{overflow:visible!important}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{padding:18px 20px;border-top:1px solid var(--line-soft)}
+  tbody tr:first-child{border-top:none}
+  td{padding:0;border-top:none;font-size:14.5px}
+  td:first-child{white-space:normal;font-size:16px;margin-bottom:10px}
+  td[data-label]{position:relative;padding:8px 0 8px 86px;border-top:1px dashed var(--line-soft);text-align:left}
+  td[data-label]::before{content:attr(data-label);position:absolute;left:0;top:11px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+  td[data-label] .muted{display:block;margin-top:2px}
+  .code-head{padding:14px 18px;flex-wrap:wrap;gap:4px 12px}
+  .code-head .file{font-size:11px}
+  pre{padding:16px 18px;font-size:12px;line-height:1.6;max-height:320px;-webkit-overflow-scrolling:touch}
+  .judge{margin-top:56px;border-radius:22px;padding:30px 20px}
+  .judge-links{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
+  .judge-links .btn{width:100%;justify-content:center;min-height:52px}
+  footer{padding:42px 20px 34px}
+  footer a{display:inline-block;padding:6px 2px}
+}
+@media(max-width:380px){
+  h1{font-size:40px}
+  .chip{font-size:11.5px}
+  .gate-verdict{font-size:44px}
+  .stat .k{font-size:10.5px}
+  .nav-cta{padding:10px 14px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -244,7 +307,7 @@ footer a:hover{color:var(--ink)}
           </div>
           <div class="gate-meta">
             Issues <b id="gate-before">-</b> &rarr; <b id="gate-after">-</b><br>
-            Security / Reliability / Maintainability <b>A / A / A</b><br>
+            <span class="meta-long">Security / Reliability / Maintainability </span><span class="meta-short">Ratings </span><b>A / A / A</b><br>
             <span id="run-started">Run started -</span>
           </div>
         </div>
@@ -317,16 +380,16 @@ footer a:hover{color:var(--ink)}
         <div><h3>Shift receipts</h3><p>Live from the run state in this repo, refreshed every 15 seconds.</p></div>
         <span class="badge-pass" id="proof-badge">Gate PASS</span>
       </div>
-      <div style="overflow-x:auto">
+      <div class="proof-scroll" style="overflow-x:auto">
       <table>
         <thead><tr><th>Check</th><th>Before</th><th>After</th><th>Verdict</th></tr></thead>
         <tbody>
-          <tr><td>Flaky test hunt</td><td>7 of 12 runs failed<br><span class="muted mono">Math.random jitter in pricing</span></td><td>12 of 12 passed<br><span class="muted">deterministic discountedTotal</span></td><td><span class="badge-pass">Flake proven + fixed</span></td></tr>
-          <tr><td>Sonar-style issues</td><td>4 issues<br><span class="muted mono">var, ==, random</span></td><td>0 issues</td><td><span class="badge-pass">Clean</span></td></tr>
-          <tr><td>SonarQube Cloud gate</td><td>Not computed</td><td>Passed, 0 open issues<br><span class="muted">A / A / A ratings</span></td><td><span class="badge-pass">PASS</span></td></tr>
-          <tr><td>Tirion session</td><td>No provider configured</td><td>Copilot signed in, real session<br><span class="muted mono">docs/tirion-session.log</span></td><td><span class="badge-pass">Built with Tirion</span></td></tr>
-          <tr><td>Pull-the-plug test</td><td>Killed mid-shift</td><td>Resumed from checkpoint<br><span class="muted">finished fix skipped, not redone</span></td><td><span class="badge-amber" id="proof-resumes">Resumed</span></td></tr>
-          <tr><td>Unattended run</td><td>Started 12:01 WAT</td><td><span id="proof-cycles">Cycles running</span><br><span class="muted">6 hour shift, cycle every 2 min</span></td><td><span class="badge-amber">On shift</span></td></tr>
+          <tr><td>Flaky test hunt</td><td data-label="Before">7 of 12 runs failed<br><span class="muted mono">Math.random jitter in pricing</span></td><td data-label="After">12 of 12 passed<br><span class="muted">deterministic discountedTotal</span></td><td data-label="Verdict"><span class="badge-pass">Flake proven + fixed</span></td></tr>
+          <tr><td>Sonar-style issues</td><td data-label="Before">4 issues<br><span class="muted mono">var, ==, random</span></td><td data-label="After">0 issues</td><td data-label="Verdict"><span class="badge-pass">Clean</span></td></tr>
+          <tr><td>SonarQube Cloud gate</td><td data-label="Before">Not computed</td><td data-label="After">Passed, 0 open issues<br><span class="muted">A / A / A ratings</span></td><td data-label="Verdict"><span class="badge-pass">PASS</span></td></tr>
+          <tr><td>Tirion session</td><td data-label="Before">No provider configured</td><td data-label="After">Copilot signed in, real session<br><span class="muted mono">docs/tirion-session.log</span></td><td data-label="Verdict"><span class="badge-pass">Built with Tirion</span></td></tr>
+          <tr><td>Pull-the-plug test</td><td data-label="Before">Killed mid-shift</td><td data-label="After">Resumed from checkpoint<br><span class="muted">finished fix skipped, not redone</span></td><td data-label="Verdict"><span class="badge-amber" id="proof-resumes">Resumed</span></td></tr>
+          <tr><td>Unattended run</td><td data-label="Before">Started 12:01 WAT</td><td data-label="After"><span id="proof-cycles">Cycles running</span><br><span class="muted">6 hour shift, cycle every 2 min</span></td><td data-label="Verdict"><span class="badge-amber">On shift</span></td></tr>
         </tbody>
       </table>
       </div>
