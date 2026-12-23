@@ -504,7 +504,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
             </div>
             <div class="spark" id="scout-spark" aria-hidden="true"></div>
             <div class="spark-label"><span>pass rate per cycle</span><span id="scout-spark-note">cycle 1: 5/12</span></div>
-            <div class="term"><div class="th-row"><span>scout stream</span><span>live log</span></div><div id="scout-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
+            <div class="term"><div class="th-row"><span>scout stream</span><span>run log</span></div><div id="scout-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
             <p class="a-foot"><b>Flake proven.</b> Same test, seven failures, one jittery line: <span class="mono">pricing.js:8</span>.</p>
           </div>
           <div class="artifact" data-artifact="1">
@@ -518,7 +518,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
 <span class="del">-   + Math.random() * 0.02;</span>
 <span class="add">+   deterministic, rounded total</span></div>
             <div class="tele-chips"><span class="tele-chip">tirion gpt-4.1</span><span class="tele-chip">20 tool calls</span><span class="tele-chip amber">tests pass</span><span class="tele-chip">checkpoint fixPricing</span></div>
-            <div class="term"><div class="th-row"><span>fixer stream</span><span>live log</span></div><div id="fixer-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
+            <div class="term"><div class="th-row"><span>fixer stream</span><span>run log</span></div><div id="fixer-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
             <p class="a-foot"><b>Applied once, then checkpointed.</b> On resume, Fixer logs <span class="mono">skipping redo</span> instead of touching finished work.</p>
           </div>
           <div class="artifact" data-artifact="2">
@@ -536,11 +536,11 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
               <div class="mini-metric"><b>0.0%</b><span>Duplication</span></div>
               <div class="mini-metric"><b id="gk-cycles">-</b><span>Cycles verified</span></div>
             </div>
-            <div class="term"><div class="th-row"><span>gatekeeper stream</span><span>live log</span></div><div id="gate-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
+            <div class="term"><div class="th-row"><span>gatekeeper stream</span><span>run log</span></div><div id="gate-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
             <p class="a-foot"><b>Verified every cycle:</b> 12/12 tests, zero issues, gate green.</p>
           </div>
           <div class="artifact" data-artifact="3">
-            <div class="a-head"><span class="a-title">reporter &middot; morning report</span><span class="a-badge">LIVE</span></div>
+            <div class="a-head"><span class="a-title">reporter &middot; morning report</span><span class="a-badge">COMPLETE</span></div>
             <div class="report-excerpt" id="walk-report">
               <h4>GreenGate morning report</h4>
               <span class="mono" id="walk-report-meta">loading...</span><br><br>
@@ -549,7 +549,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
               <b>Skipped / risky</b><br>Anything unverified is held for a human.
             </div>
             <div class="tele-chips"><span class="tele-chip" id="rep-cycles">cycles -</span><span class="tele-chip" id="rep-runs">test runs -</span><span class="tele-chip amber" id="rep-resumes">resumes -</span><span class="tele-chip">gate PASS</span></div>
-            <div class="term"><div class="th-row"><span>reporter stream</span><span>live log</span></div><div id="reporter-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
+            <div class="term"><div class="th-row"><span>reporter stream</span><span>run log</span></div><div id="reporter-term"><div class="trow"><span class="tt">[--:--]</span> waiting for log...</div></div></div>
             <p class="a-foot"><b>Plain words, every cycle.</b> The full report and log are live further down this page.</p>
           </div>
         </div>
@@ -588,7 +588,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
     <p class="lede rv">A sample target with deliberate faults, so the full loop runs on real evidence: flake, fix, re-run, gate verdict.</p>
     <div class="card proof-card rv">
       <div class="proof-head">
-        <div><h3>Shift receipts</h3><p>Live from the run state in this repo, refreshed every 15 seconds.</p></div>
+        <div><h3>Shift receipts</h3><p>From the completed 6h shift run state in this repo.</p></div>
         <span class="badge-pass" id="proof-badge">Gate checking</span>
       </div>
       <div class="proof-scroll" style="overflow-x:auto">
@@ -610,7 +610,7 @@ footer a{color:var(--muted);text-decoration:none;font-weight:600}footer a:hover{
   <!-- report + log -->
   <section class="block" id="report">
     <div class="eyebrow rv">The handover</div>
-    <h2 class="rv">Morning report and run log, live.</h2>
+    <h2 class="rv">Morning report and run log.</h2>
     <p class="lede rv">Exactly what the crew leaves behind, fetched straight from the repo. No screenshots of a dashboard that never ran.</p>
     <div class="report-grid">
       <div class="card code-card rv">

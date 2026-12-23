@@ -1,7 +1,7 @@
 import { createOmega, InMemoryMemoryStore, EchoModelProvider } from '@future-agi/omega-core';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { sonarStyleCheck, FIXED_PRICING } from './checks.mjs';
 import { shouldFix, verdict, fixOutcome, remainingBudget, accrueElapsed, buildReport, FLAKE_THRESHOLD, RERUNS } from './core.mjs';
 const exec = promisify(execFile);
@@ -24,7 +24,7 @@ state.budgetMs = BUDGET;
 if (state.elapsedMs === undefined) state.elapsedMs = Math.min(BUDGET, state.cycles * INTERVAL); // legacy checkpoint estimate
 const segmentStart = Date.now();
 if (state.cycles > 0 || Object.keys(state.steps).length) { state.resumes++; log('Omega', `Resumed from checkpoint: cycle=${state.cycles} steps=${Object.keys(state.steps).join(',') || 'none'} resume#${state.resumes}. Finished work will not be redone. Budget remaining ${Math.round(remainingBudget({ budgetMs: BUDGET, elapsedMs: state.elapsedMs }) / 60000)}min of ${Math.round(BUDGET / 60000)}min cumulative.`); }
-const save = () => { state.elapsedMs = accrueElapsed({ elapsedMs: state.elapsedMsBase ?? state.elapsedMs }, segmentStart, Date.now()); writeFileSync(STATE, JSON.stringify(state, null, 2)); };
+const save = () => { state.elapsedMs = accrueElapsed({ elapsedMs: state.elapsedMsBase ?? state.elapsedMs }, segmentStart, Date.now()); writeFileSync(STATE + '.tmp', JSON.stringify(state, null, 2)); renameSync(STATE + '.tmp', STATE); };
 state.elapsedMsBase = state.elapsedMs;
 // Omega orchestrates the four agents and records a trace per turn. The
 // provider is Echo: no LLM reasoning is claimed for Scout/Gatekeeper/
